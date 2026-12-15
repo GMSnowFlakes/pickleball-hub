@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickleball Hub · Play. Connect. Compete. Grow.</title>
+<meta name="description" content="Pickleball Hub is an indoor pickleball club with 8 premium courts, clinics, leagues, tournaments and a community lounge. A portfolio demo told as one rally: follow the ball through the hall, then browse this week's sessions and pick a membership.">
+<meta name="claude:search" content="A demo website for an indoor pickleball club called Pickleball Hub. Scrolling follows one optic yellow ball through a rally in a floodlit hall with 8 courts, then the camera rises over the courts, lounge, event space and pro shop. Includes a filterable events board with demo sign-up, a 3D paddle you can spin that changes with each membership tier (demo prices), a community wall and a contact form. Night court colours: dark hall, court blue, surround green, white lines, optic yellow and coral; bold wide sporty type.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f14'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23dcf23c'/%3E%3Cg fill='%230b0f14'%3E%3Ccircle cx='26' cy='26' r='2.6'/%3E%3Ccircle cx='38' cy='27' r='2.6'/%3E%3Ccircle cx='32' cy='36' r='2.6'/%3E%3Ccircle cx='24' cy='38' r='2.2'/%3E%3Ccircle cx='40' cy='39' r='2.2'/%3E%3C/g%3E%3C/svg%3E">
+<script>/* quality tier, saved motion preference and reduced motion, decided before anything paints */
+(function(){var d=document.documentElement,h=location.hash,n=navigator,c=n.connection,dm=n.deviceMemory,hc=n.hardwareConcurrency,s=2,why=[],f=h.match(/tier=?(high|medium|low)/);
+ d.classList.add('js');
+ if(hc&&hc<=2||dm&&dm<=2){s=0;why.push(dm&&dm<=2?dm+' GB memory':hc+' processor cores')}else if(hc&&hc<=4&&dm&&dm<=4){s=1;why.push(dm+' GB memory, '+hc+' cores')}
+ if(c&&(c.saveData||/2g$/.test(c.effectiveType||''))){s=0;why.push('data saver or a 2G connection')}
+ if(f){s=['low','medium','high'].indexOf(f[1]);why=['set in the page address']}
+ var T=['low','medium','high'][s];window.PH_Q={tier:T,step:[4,2,1][s],dpr:[1,1.5,2][s],blend:s>0,why:why.join(', ')||'no sign of a slow device'};d.setAttribute('data-tier',T);
+ var pm=null;try{pm=localStorage.getItem('ph-motion')}catch(e){}
+ var os=false;try{os=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+ var test=/harness|selftest/.test(h);window.PH_PREF={motionOff:pm==='off',os:os};
+ if(/reduce/.test(h)||(!test&&(pm==='off'||(os&&pm!=='on'))))d.classList.add('rm');
+})();</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root{
+ --night:#0b0f14;--night2:#121923;--night3:#1a2330;--blue:#1f4f9a;--blue2:#163c78;--green:#1d5e4a;--line:#f2f1ea;--ball:#dcf23c;--coral:#ff5b3a;
+ --mut:rgba(242,241,234,.72);--faint:rgba(242,241,234,.14);--hair:rgba(242,241,234,.1);
+ --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+ --disp:'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif;--body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --pad:clamp(18px,4vw,56px);--r:18px;--hdr:68px;
+}
+*{box-sizing:border-box}
+html{background:var(--night);color:var(--line);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 var(--body);background:var(--night);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ball);color:var(--night);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s var(--ease-out)}
+.skip:focus{top:12px}
+.disp{font-family:var(--disp);font-weight:850;font-stretch:112%;font-variation-settings:'wdth' 112;letter-spacing:-.01em;text-transform:uppercase;line-height:.92}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ball)}
+
+/* buttons: press shrinks a touch, hover only where there is a mouse */
+.btn{--bg:var(--ball);--fg:var(--night);display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--bg);color:var(--fg);font:700 15px/1 var(--body);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease;-webkit-tap-highlight-color:transparent;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn.ghost{--bg:transparent;--fg:var(--line);box-shadow:inset 0 0 0 1.5px rgba(242,241,234,.45)}
+.btn.dark{--bg:var(--night);--fg:var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+@media (hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 0 0 4px rgba(220,242,60,.22)}.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--line)}}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:40;height:var(--hdr);display:flex;align-items:center;gap:22px;padding:0 var(--pad);transition:background-color 300ms ease,box-shadow 300ms ease}
+.hdr.solid{background:rgba(11,15,20,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--hair)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 19px/1 var(--disp);font-stretch:118%;font-variation-settings:'wdth' 118;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.logo i{width:20px;height:20px;border-radius:50%;background:var(--ball);box-shadow:inset -3px -3px 0 rgba(0,0,0,.14);position:relative}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--night) 1.4px,transparent 1.6px),radial-gradient(circle at 75% 40%,var(--night) 1.4px,transparent 1.6px),radial-gradient(circle at 45% 80%,var(--night) 1.4px,transparent 1.6px)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:9px 12px;border-radius:999px;text-decoration:none;font:600 14px/1 var(--body);color:var(--mut);transition:color 200ms ease,background-color 200ms ease}
+.nav a[aria-current="true"]{color:var(--line);background:var(--faint)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--line)}}
+.hdr .btn{min-height:42px;padding:0 18px;font-size:14px}
+.menub{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:0;background:var(--faint);cursor:pointer}
+.menub span{display:block;width:18px;height:2px;background:var(--line);margin:4px auto;border-radius:2px}
+@media (max-width:1080px){.nav{display:none}.menub{display:block}.hdr .join{display:none}}
+.mnav{position:fixed;inset:0;z-index:60;background:rgba(11,15,20,.97);display:flex;flex-direction:column;padding:90px var(--pad) 40px;gap:6px;opacity:0;visibility:hidden;transition:opacity 250ms var(--ease-out),visibility 0s linear 250ms}
+.mnav.on{opacity:1;visibility:visible;transition:opacity 300ms var(--ease-out)}
+.mnav a{font:850 34px/1.15 var(--disp);font-stretch:110%;text-transform:uppercase;text-decoration:none;padding:6px 0;transform:translateY(10px);opacity:0;transition:transform 400ms var(--ease-out),opacity 400ms var(--ease-out)}
+.mnav.on a{transform:none;opacity:1}
+.mnav .btn{margin-top:18px;align-self:flex-start}
+.mnav .x{position:absolute;right:var(--pad);top:12px;width:44px;height:44px;border:0;border-radius:12px;background:var(--faint);font-size:24px;cursor:pointer}
+
+/* ---------------- the rally (scroll story) ---------------- */
+#story{position:relative}
+.stage{position:relative}
+#court{display:none}
+.shot{position:relative;min-height:100svh;display:grid;align-content:end;padding:calc(var(--hdr) + 20px) var(--pad) 48px;overflow:hidden;isolation:isolate}
+.shot>.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.shot::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,15,20,.55),rgba(11,15,20,0) 30%,rgba(11,15,20,0) 55%,rgba(11,15,20,.82))}
+.hl{display:flex;justify-content:space-between;gap:24vw;align-items:center}
+.hl h2,.hl .h{margin:0;font-size:calc(clamp(44px,8.4vw,132px) * var(--k,1))}
+.hl .r{text-align:right}
+.copy{max-width:420px;margin:18px 0 0;color:var(--mut);font-size:17px}
+.meta{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.cnt{font:800 13px/1 var(--disp);font-stretch:118%;letter-spacing:.08em;padding:7px 10px;border-radius:8px;background:rgba(11,15,20,.6);box-shadow:inset 0 0 0 1px var(--hair);font-variant-numeric:tabular-nums}
+.cnt b{color:var(--ball)}
+.hero h1{margin:0;font-size:clamp(44px,8.8vw,140px)}
+.hero .hl{align-items:flex-start}
+.hero .sub{margin:22px auto 0;max-width:520px;text-align:center;color:var(--mut);font-size:18px}
+.hero .ctas{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.hero{align-content:center}
+.scrollhint{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.scrollhint i{width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(242,241,234,.5);position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ball);animation:hint 1.8s var(--ease-io) infinite}
+@keyframes hint{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.rm .scrollhint i::after{animation:none}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{padding:8px 12px;border-radius:999px;background:rgba(11,15,20,.6);box-shadow:inset 0 0 0 1px var(--hair);font:600 14px/1 var(--body)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:22px;background:var(--hair);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--hair)}
+.board div{background:rgba(11,15,20,.86);padding:18px 16px}
+.board b{display:block;font:900 clamp(34px,4.6vw,64px)/1 var(--disp);font-stretch:96%;font-variant-numeric:tabular-nums;color:var(--ball)}
+.board span{display:block;margin-top:8px;font:600 13px/1.2 var(--body);color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:760px){.board{grid-template-columns:repeat(2,1fr)}.hl{flex-direction:column;align-items:flex-start;gap:0}.hl .r{text-align:left}}
+
+/* motion mode: one sticky stage, the canvas fills it, the text layers sit on top */
+.mo #story{height:var(--story-h,1200vh)}
+.mo .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.mo #court{display:block;position:absolute;inset:0;width:100%;height:100%}
+.mo .shot{position:absolute;inset:0;min-height:0;padding:0;pointer-events:none;display:block;overflow:visible}
+.mo .shot::after,.mo .shot>.poster{display:none}
+.mo .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,15,20,.62) 0,rgba(11,15,20,0) 26%,rgba(11,15,20,0) 58%,rgba(11,15,20,.78) 100%)}
+.mo .shot .hl{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-58%)}
+.mo .shot .foot{position:absolute;left:var(--pad);bottom:max(40px,6vh);right:var(--pad)}
+.mo .hero .hl{top:calc(var(--hdr) + 5vh);transform:none}
+.mo .hero .foot{left:0;right:0;bottom:max(34px,5vh)}
+.mo .shot.on{pointer-events:auto}
+.mo .shot.on .hl,.mo .shot.on .foot{pointer-events:none}
+.mo .shot.on .btn,.mo .shot.on a{pointer-events:auto}
+/* words rise in one by one; they leave faster than they arrive */
+.mo .w{display:inline-block;opacity:0;transform:translateY(55%);filter:blur(6px);transition:transform 180ms var(--ease-out),opacity 160ms ease,filter 160ms ease}
+.mo .shot.on .w{opacity:1;transform:none;filter:blur(0);transition:transform 620ms var(--ease-out),opacity 420ms var(--ease-out),filter 420ms var(--ease-out);transition-delay:var(--d,0ms)}
+.mo .fade{opacity:0;transform:translateY(10px);transition:opacity 160ms ease,transform 180ms var(--ease-out)}
+.mo .shot.on .fade{opacity:1;transform:none;transition:opacity 500ms var(--ease-out) 220ms,transform 600ms var(--ease-out) 220ms}
+.mo .hl .stretch{font-variation-settings:'wdth' var(--wd,112);font-stretch:calc(var(--wd,112) * 1%)}
+.mo .tour .hl{top:calc(var(--hdr) + 4vh);transform:none}
+.mo .board div{opacity:.25;transition:opacity 300ms ease}
+.mo .board div.lit{opacity:1}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;opacity:0;transition:opacity 260ms ease;will-change:transform}
+.pin.on{opacity:1}
+.pin i{width:12px;height:12px;border-radius:50%;background:var(--ball);box-shadow:0 0 0 4px rgba(220,242,60,.25),0 0 0 9px rgba(220,242,60,.08)}
+.pin span{padding:7px 11px;border-radius:9px;background:rgba(11,15,20,.82);box-shadow:inset 0 0 0 1px var(--hair);font:700 13px/1 var(--body);white-space:nowrap}
+.mo .shot.tour .facts{display:none}
+.lights{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 500ms ease}
+@media (max-width:760px) and (orientation:portrait){
+ .mo .shot .hl{top:calc(var(--hdr) + 3vh);transform:none}
+ .mo .shot .hl h2,.mo .shot .hl .h{font-size:clamp(40px,12.5vw,68px)}
+ .mo .hero h1{font-size:clamp(40px,13vw,72px)}
+ .copy{font-size:15.5px}
+}
+
+/* ---------------- sections after the rally ---------------- */
+section.blk{position:relative;padding:clamp(80px,12vw,150px) var(--pad);scroll-margin-top:var(--hdr)}
+.blk h2.disp{font-size:clamp(40px,6.4vw,92px);margin:10px 0 0}
+.lede{max-width:560px;color:var(--mut);margin:16px 0 0}
+.wrap{max-width:1240px;margin:0 auto}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 700ms var(--ease-out),transform 800ms var(--ease-out);transition-delay:var(--d,0ms)}
+.rv.in,.rm .rv,html:not(.js) .rv{opacity:1;transform:none}
+
+/* events board */
+#events{background:linear-gradient(180deg,var(--night) 0,#0d1520 100%)}
+.ehead{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+.filters{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:999px;background:var(--night2);box-shadow:inset 0 0 0 1px var(--hair);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{position:relative;z-index:1;border:0;background:none;padding:11px 16px;border-radius:999px;font:700 14px/1 var(--body);color:var(--mut);cursor:pointer;white-space:nowrap;transition:color 200ms ease}
+.filters button[aria-pressed="true"]{color:var(--night)}
+.filters .pill{position:absolute;z-index:0;top:0;left:0;height:0;border-radius:999px;background:var(--ball);transition:transform 320ms var(--ease-io),width 320ms var(--ease-io),height 320ms var(--ease-io)}
+/* phones: all five tabs in view on two rows, none hidden off the edge */
+@media (max-width:640px){.ehead{gap:18px}.ehead>div:first-child,.filters{width:100%}
+ .filters{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;border-radius:24px;overflow:visible}
+ .filters button{grid-column:span 2;padding:12px 4px;font-size:13.5px;min-height:44px;text-align:center}
+ .filters button:nth-of-type(n+4){grid-column:span 3}}
+.rm .filters .pill{transition:none}
+.cards{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;min-height:200px}
+.card{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px;border-radius:var(--r);background:var(--night2);box-shadow:inset 0 0 0 1px var(--hair);transition:transform 260ms var(--ease-out),box-shadow 260ms ease}
+.card.enter{opacity:0;transform:translateY(12px)}
+.card .dt{width:62px;text-align:center;border-radius:12px;background:var(--night3);padding:9px 0 10px;align-self:start}
+.card .dt b{display:block;font:900 28px/1 var(--disp);font-variant-numeric:tabular-nums}
+.card .dt span{display:block;font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:5px}
+.card h3{margin:0;font:800 19px/1.2 var(--disp);font-stretch:104%}
+.card .tm{margin:6px 0 0;color:var(--mut);font-size:15px}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:7px;background:var(--faint);color:var(--line)}
+.tag.t-tournament{background:rgba(255,91,58,.18);color:#ffb3a3}.tag.t-clinic{background:rgba(31,79,154,.45)}.tag.t-league{background:rgba(29,94,74,.6)}
+.tag.today{background:var(--coral);color:var(--night)}
+.card .row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--hair)}
+.card .spots{font-size:14px;color:var(--mut)}
+.card .btn{min-height:40px;padding:0 18px;font-size:14px}
+.card.joined .btn{--bg:var(--faint);--fg:var(--line)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(242,241,234,.22)}}
+.empty{color:var(--mut);grid-column:1/-1}
+.allnote{margin-top:22px;color:var(--mut);font-size:14px}
+
+/* community */
+#community{background:#0d1520}
+.grid4{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:34px}
+.tile{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--night2);aspect-ratio:4/3}
+.tile:first-child{grid-row:span 2;aspect-ratio:auto}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease-out)}
+.tile figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:9px 12px;border-radius:10px;background:rgba(11,15,20,.78);backdrop-filter:blur(8px);font:600 14px/1.3 var(--body)}
+.tile.noimg{background:radial-gradient(circle at 40% 40%,var(--blue2),var(--night2))}
+@media (hover:hover) and (pointer:fine){.tile:hover img{transform:scale(1.04)}}
+@media (max-width:760px){.grid4{grid-template-columns:1fr 1fr}.tile:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
+
+/* membership and the paddle */
+#membership{background:radial-gradient(1200px 600px at 30% 40%,rgba(31,79,154,.35),transparent 60%),var(--night)}
+.mgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:30px}
+.pstage{position:relative;aspect-ratio:1/1.05;max-height:78vh;touch-action:pan-y;cursor:grab;user-select:none}
+.pstage:active{cursor:grabbing}
+.pstage canvas{position:absolute;inset:0;width:100%;height:100%}
+.pstage::after{content:"";position:absolute;left:22%;right:22%;bottom:4%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+.pstage .fallback{position:absolute;inset:8% 22%;display:block;transform:rotate(-9deg)}
+.pstage.gl .fallback{display:none}
+.pstage .hint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font:600 13px/1 var(--body);letter-spacing:.06em;color:var(--mut)}
+.tiers{display:grid;gap:10px}
+.tier{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;text-align:left;width:100%;padding:18px 20px;border:0;border-radius:var(--r);background:var(--night2);box-shadow:inset 0 0 0 1px var(--hair);cursor:pointer;transition:box-shadow 220ms ease,background-color 220ms ease,transform 160ms var(--ease-out)}
+.tier:active{transform:scale(.985)}
+.tier[aria-checked="true"]{background:var(--night3);box-shadow:inset 0 0 0 2px var(--ball)}
+.tier .nm{font:850 22px/1.1 var(--disp);font-stretch:108%;text-transform:uppercase}
+.tier .tg{grid-column:1;color:var(--mut);font-size:15px}
+.tier .pr{grid-row:1/3;grid-column:2;text-align:right;font:900 30px/1 var(--disp);font-variant-numeric:tabular-nums}
+.tier .pr small{display:block;font:600 12px/1 var(--body);color:var(--mut);margin-top:5px}
+.incl{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}
+.incl li{display:flex;gap:10px;align-items:baseline}
+.incl li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--ball);transform:translateY(-1px)}
+.demo-note{font-size:13px;color:var(--mut);margin-top:16px}
+.mjoin{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.mgrid{grid-template-columns:1fr}.pstage{max-height:none;width:min(100%,440px);margin:0 auto}}
+
+/* contact */
+#contact{background:linear-gradient(180deg,var(--night),#0a0d11)}
+.cgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,72px);margin-top:30px}
+.cinfo dl{margin:0;display:grid;gap:18px}
+.cinfo dt{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.cinfo dd{margin:6px 0 0;font-size:18px}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 12px;border-radius:999px;font:700 13px/1 var(--body);background:var(--faint)}
+.open i{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.open.yes i{background:var(--ball);box-shadow:0 0 0 4px rgba(220,242,60,.2)}
+form.f{display:grid;gap:14px;padding:24px;border-radius:var(--r);background:var(--night2);box-shadow:inset 0 0 0 1px var(--hair)}
+.f label{display:grid;gap:7px;font:600 14px/1.2 var(--body)}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:0;background:var(--night);box-shadow:inset 0 0 0 1px rgba(242,241,234,.18);transition:box-shadow 160ms ease}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--ball)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f .err{color:#ffb3a3;font-size:13px;min-height:1em}
+@media (max-width:760px){.cgrid{grid-template-columns:1fr}.f .two{grid-template-columns:1fr}}
+
+footer{padding:80px var(--pad) 40px;background:#07090c;overflow:hidden}
+footer .big{font-size:clamp(38px,7.6vw,120px);margin:0}
+footer .big span{color:var(--ball)}
+.fbar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:46px;padding-top:24px;border-top:1px solid var(--hair);color:var(--mut);font-size:14px}
+.switch{display:inline-flex;align-items:center;gap:10px;border:0;background:none;color:var(--mut);cursor:pointer;font:600 14px/1 var(--body);padding:8px 0}
+.switch i{width:38px;height:22px;border-radius:999px;background:var(--faint);position:relative;transition:background-color 200ms ease}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--line);transition:transform 200ms var(--ease-out)}
+.switch[aria-checked="true"] i{background:var(--ball)}
+.switch[aria-checked="true"] i::after{transform:translateX(16px);background:var(--night)}
+.restball{position:relative;height:60px;margin-top:20px}
+.restball i{position:absolute;left:var(--bx,60%);bottom:0;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#efff8a,var(--ball) 45%,#a8bb1f);box-shadow:0 10px 18px rgba(0,0,0,.5);transform:rotate(var(--br,0deg))}
+.restball i::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 35%,rgba(11,15,20,.75) 3px,transparent 3.5px),radial-gradient(circle at 68% 30%,rgba(11,15,20,.75) 3px,transparent 3.5px),radial-gradient(circle at 50% 66%,rgba(11,15,20,.75) 3px,transparent 3.5px),radial-gradient(circle at 20% 72%,rgba(11,15,20,.6) 2.5px,transparent 3px),radial-gradient(circle at 82% 68%,rgba(11,15,20,.6) 2.5px,transparent 3px)}
+
+/* join sheet: rises from the bottom, leaves faster than it arrives */
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(560px,100%);max-height:88vh;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--night2);color:var(--line);box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translateY(100%);transition:transform 240ms var(--ease-out),overlay 240ms allow-discrete,display 240ms allow-discrete}
+dialog.sheet[open]{transform:none;transition:transform 420ms var(--ease-drawer),overlay 420ms allow-discrete,display 420ms allow-discrete}
+@starting-style{dialog.sheet[open]{transform:translateY(100%)}}
+dialog.sheet::backdrop{background:rgba(0,0,0,0);transition:background-color 240ms ease,overlay 240ms allow-discrete,display 240ms allow-discrete}
+dialog.sheet[open]::backdrop{background:rgba(0,0,0,.55)}
+@starting-style{dialog.sheet[open]::backdrop{background:rgba(0,0,0,0)}}
+.rm dialog.sheet,.rm dialog.sheet[open]{transition:none;transform:none}
+.sheet .in{padding:26px 24px 30px;overflow:auto;max-height:88vh}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--faint);margin:-12px auto 16px}
+.sheet h3{margin:6px 0 0;font:850 26px/1.1 var(--disp);font-stretch:108%;text-transform:uppercase}
+.sheet .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border:0;border-radius:12px;background:var(--faint);font-size:22px;cursor:pointer}
+.sheet .det{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0;color:var(--mut);font-size:15px}
+.sheet .det dt{color:var(--line);font-weight:700}
+.sheet .det dd{margin:0}
+.sheet .done{text-align:center;padding:10px 0}
+.sheet .done .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;background:var(--ball);display:grid;place-items:center}
+.toast{position:fixed;left:50%;bottom:22px;z-index:70;transform:translate(-50%,140%);padding:12px 18px;border-radius:12px;background:var(--line);color:var(--night);font:700 14px/1.3 var(--body);transition:transform 300ms var(--ease-out);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+
+/* self-test panel */
+#harnessOut{position:fixed;inset:auto 12px 12px auto;z-index:90;width:min(520px,calc(100% - 24px));max-height:70vh;overflow:auto;padding:16px;border-radius:14px;background:#fff;color:#111;font:13px/1.4 ui-monospace,Menlo,monospace;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#harnessOut table{border-collapse:collapse;width:100%}#harnessOut td{border-top:1px solid #ddd;padding:4px 6px;vertical-align:top}
+#harnessOut .ok{color:#0a7a2f;font-weight:700}#harnessOut .bad{color:#b3261e;font-weight:700}
+/* phones and tablets: no blur behind the header or on the rising words, since blurring over a moving picture is what makes a phone stutter */
+@media (pointer:coarse){.hdr.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,15,20,.94)}
+ .mo .w,.mo .shot.on .w{filter:none}.tile figcaption{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,15,20,.88)}
+ .mo .stage{contain:strict}.mo #court{transform:translateZ(0)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#events">Skip to this week's events</a>
+<header class="hdr" id="hdr">
+ <a class="logo" href="#top" data-go="0"><i aria-hidden="true"></i>Pickleball Hub</a>
+ <nav class="nav" aria-label="Main">
+  <a href="#top" data-go="0">Home</a>
+  <a href="#play" data-go="2">Play</a>
+  <a href="#events">Events</a>
+  <a href="#events" data-filter="clinics">Programs</a>
+  <a href="#membership">Membership</a>
+  <a href="#community">Community</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <a class="btn join" href="#membership">Join The Hub</a>
+ <button class="menub" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+</header>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+ <button class="x" type="button" aria-label="Close menu">×</button>
+ <a href="#top" data-go="0">Home</a><a href="#play" data-go="2">Play</a><a href="#events">Events</a><a href="#events" data-filter="clinics">Programs</a><a href="#membership">Membership</a><a href="#community">Community</a><a href="#contact">Contact</a>
+ <a class="btn" href="#membership">Join The Hub</a>
+</div>
+
+<main id="top">
+<section id="story" aria-label="The rally: an introduction to Pickleball Hub">
+ <div class="stage" id="stage">
+  <canvas id="court" aria-hidden="true"></canvas>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="pins" id="pins" aria-hidden="true"></div>
+
+  <article class="shot hero on" data-seg="0">
+   <img class="poster" src="assets/d/000.webp" alt="" loading="eager">
+   <h1 class="sr">Play. Connect. Compete. Grow.</h1>
+   <div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Play.</span><br><span class="w" style="--d:70ms">Connect.</span></div><div class="disp h r"><span class="w" style="--d:140ms">Compete.</span><br><span class="w" style="--d:200ms">Grow.</span></div></div>
+   <div class="foot">
+    <p class="sub fade">Indoor courts and a club for players of every level, from your first rally to league night.</p>
+    <div class="ctas fade"><a class="btn" href="#membership">Join The Community</a><a class="btn ghost" href="#events">Explore Events</a></div>
+    <div class="scrollhint fade" aria-hidden="true"><i></i>Scroll to serve</div>
+   </div>
+  </article>
+
+  <article class="shot" data-seg="1" id="discover">
+   <img class="poster" src="assets/d/030.webp" alt="A pickleball served high over the net in a floodlit indoor hall" loading="lazy">
+   <h2 class="sr">Find the Hub.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w stretch">Find</span></div><div class="disp h r stretch"><span class="w stretch" style="--d:80ms">the Hub.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>1</b> / 5</span><span class="eyebrow">Discover</span></div>
+   <p class="copy fade">Eight indoor courts under one roof, open from 6 in the morning to 11 at night. Bring a paddle or borrow one.</p></div>
+  </article>
+
+  <article class="shot" data-seg="2" id="play">
+   <img class="poster" src="assets/d/056.webp" alt="The ball bouncing on the far court, with a ring marking where it landed" loading="lazy">
+   <h2 class="sr">Hit the court.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Hit</span></div><div class="disp h r"><span class="w" style="--d:80ms">the court.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>2</b> / 5</span><span class="eyebrow">Play</span></div>
+   <p class="copy fade">Premium indoor courts built for performance and comfort.</p></div>
+  </article>
+
+  <article class="shot" data-seg="3" id="connect">
+   <img class="poster" src="assets/d/080.webp" alt="The return crossing back over the net toward the near court" loading="lazy">
+   <h2 class="sr">Meet people.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Meet</span></div><div class="disp h r"><span class="w" style="--d:80ms">people.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>3</b> / 5</span><span class="eyebrow">Connect</span></div>
+   <p class="copy fade">Meet new people and join a welcoming community, on the court and in the lounge after.</p></div>
+  </article>
+
+  <article class="shot" data-seg="4" id="compete">
+   <img class="poster" src="assets/d/106.webp" alt="A fast drive heading for the net, trailing a coral streak" loading="lazy">
+   <h2 class="sr">Join events.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Join</span></div><div class="disp h r"><span class="w" style="--d:80ms">events.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>4</b> / 5</span><span class="eyebrow">Compete</span></div>
+   <p class="copy fade">Leagues, tournaments and events for every skill level.</p></div>
+  </article>
+
+  <article class="shot" data-seg="5" id="grow">
+   <img class="poster" src="assets/d/140.webp" alt="A soft dink landing in the kitchen near the net" loading="lazy">
+   <h2 class="sr">Level up.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Level</span></div><div class="disp h r"><span class="w" style="--d:80ms">up.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>5</b> / 5</span><span class="eyebrow">Grow</span></div>
+   <p class="copy fade">Coaching, clinics and programs to improve your game.</p></div>
+  </article>
+
+  <article class="shot tour" data-seg="6" id="facility">
+   <img class="poster" src="assets/d/205.webp" alt="All eight courts seen from above, with the lounge, event space and pro shop alongside" loading="lazy">
+   <h2 class="sr">Built for the game.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Built for</span></div><div class="disp h r"><span class="w" style="--d:80ms">the game.</span></div></div>
+   <div class="foot">
+    <p class="copy fade">Everything a club night needs, under one roof.</p>
+    <ul class="facts fade" aria-label="Facility"><li>Premium indoor courts</li><li>Climate controlled</li><li>Community lounge</li><li>Event space</li><li>Pro shop</li><li>Ample parking</li></ul>
+    <div class="board fade" id="board" aria-label="By the numbers"></div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="blk" id="events" aria-labelledby="evh">
+ <div class="wrap">
+  <div class="ehead">
+   <div><p class="eyebrow rv">What's happening at the Hub</p><h2 class="disp rv" id="evh" style="--d:60ms">This week<br>on court.</h2></div>
+   <div class="filters rv" role="group" aria-label="Show events" id="filters" style="--d:120ms">
+    <span class="pill" aria-hidden="true"></span>
+    <button type="button" data-f="today" aria-pressed="false">Today</button>
+    <button type="button" data-f="week" aria-pressed="true">This Week</button>
+    <button type="button" data-f="month" aria-pressed="false">This Month</button>
+    <button type="button" data-f="tournaments" aria-pressed="false">Tournaments</button>
+    <button type="button" data-f="clinics" aria-pressed="false">Clinics</button>
+   </div>
+  </div>
+  <p class="sr" aria-live="polite" id="evlive"></p>
+  <ul class="cards" id="cards"><!--STATIC-EVENTS--></ul>
+  <p class="allnote">Demo schedule. Joining a session here saves it in this browser only; nothing is booked or sent.</p>
+ </div>
+</section>
+
+<section class="blk" id="community" aria-labelledby="cmh">
+ <div class="wrap">
+  <p class="eyebrow rv">Community spotlight</p>
+  <h2 class="disp rv" id="cmh" style="--d:60ms">More than<br>a court.</h2>
+  <p class="lede rv" style="--d:120ms">The best part of a Hub night often happens after the last point: a bench full of bags, the lounge lights on, the score still up on the board.</p>
+  <div class="grid4">
+   <figure class="tile rv"><img src="assets/stills/lounge.webp" alt="The community lounge at night, with sofas and warm pendant lights beside the courts" loading="lazy" width="1200" height="900"><figcaption>The lounge, after league night</figcaption></figure>
+   <figure class="tile rv" style="--d:80ms"><img src="assets/stills/bench.webp" alt="Paddles, a ball and kit bags on a courtside bench" loading="lazy" width="1200" height="900"><figcaption>Bags down, paddles out</figcaption></figure>
+   <figure class="tile rv" style="--d:140ms"><img src="assets/stills/kitchen.webp" alt="A ball resting on the kitchen line" loading="lazy" width="1200" height="900"><figcaption>Right on the kitchen line</figcaption></figure>
+   <figure class="tile rv" style="--d:190ms"><img src="assets/stills/board.webp" alt="The Court 1 scoreboard showing five to two" loading="lazy" width="1200" height="900"><figcaption>Court 1, five to two</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="membership" aria-labelledby="mbh">
+ <div class="wrap">
+  <p class="eyebrow rv">Join the Hub</p>
+  <h2 class="disp rv" id="mbh" style="--d:60ms">Pick your<br>paddle.</h2>
+  <div class="mgrid">
+   <div class="pstage rv" id="pstage" aria-hidden="true">
+    <svg class="fallback" viewBox="0 0 200 400" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+     <rect id="fbGrip" x="84" y="262" width="32" height="128" rx="10" fill="#e9e7df"/><rect x="80" y="380" width="40" height="14" rx="6" id="fbCap" fill="#0b0e12"/>
+     <path id="fbFace" d="M38 20h124a36 36 0 0 1 36 36v170a30 30 0 0 1-30 30H32a30 30 0 0 1-30-30V56a36 36 0 0 1 36-36z" fill="#14181d" stroke="#0b0e12" stroke-width="8"/>
+     <path id="fbStripe" d="M2 210 L170 20 L198 20 L198 40 L30 256 L2 256z" fill="#dcf23c" opacity=".95"/><path d="M38 20h124a36 36 0 0 1 36 36v170a30 30 0 0 1-30 30H32a30 30 0 0 1-30-30V56a36 36 0 0 1 36-36z" fill="url(#fg)"/></svg>
+    <span class="hint">Drag to spin</span>
+   </div>
+   <div class="rv" style="--d:100ms">
+    <div class="tiers" role="radiogroup" aria-label="Membership level" id="tiers"></div>
+    <ul class="incl" id="incl" aria-live="polite"></ul>
+    <p class="demo-note">Demo prices, billed monthly. Signing up here is a demo: nothing is charged and nothing is sent.</p>
+    <div class="mjoin"><button class="btn" type="button" id="joinTier">Join as Regular Player</button><a class="btn ghost" href="#contact">Ask a question</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="contact" aria-labelledby="cth">
+ <div class="wrap">
+  <p class="eyebrow rv">Get in touch</p>
+  <h2 class="disp rv" id="cth" style="--d:60ms">Come say<br>hello.</h2>
+  <div class="cgrid">
+   <div class="cinfo rv">
+    <dl>
+     <div><dt>Address</dt><dd id="cAddr">123 Pickleball Ave, Your City, ST 00000</dd></div>
+     <div><dt>Phone</dt><dd><a href="tel:+15551234567">(555) 123-4567</a></dd></div>
+     <div><dt>Email</dt><dd><a href="mailto:hello@pickleballhub.com">hello@pickleballhub.com</a></dd></div>
+     <div><dt>Hours</dt><dd>Monday to Sunday, 6:00 AM to 11:00 PM<br><span class="open" id="openNow"><i></i><span>Open every day</span></span></dd></div>
+    </dl>
+   </div>
+   <form class="f rv" id="cform" novalidate style="--d:100ms">
+    <div class="two"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+    <label>I'm interested in<select name="topic"><option>Membership</option><option>Court Booking</option><option>Clinics &amp; Programs</option><option>Tournaments</option><option>General Inquiry</option></select></label>
+    <label>Message<textarea name="msg" required></textarea></label>
+    <p class="err" id="cerr" aria-live="polite"></p>
+    <button class="btn" type="submit">Send Message</button>
+    <p class="demo-note" style="margin:0">Demo form: your message stays in this browser and is not sent anywhere.</p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p class="big disp">More than a court.<br><span>A community.</span></p>
+ <div class="restball" aria-hidden="true"><i id="restball"></i></div>
+ <div class="fbar">
+  <a class="logo" href="#top" data-go="0"><i aria-hidden="true"></i>Pickleball Hub</a>
+  <span>A portfolio demo by Cram's Creative. Pickleball Hub is not a real club: nothing is booked, charged or sent.</span>
+  <span><button class="switch" type="button" role="switch" aria-checked="true" id="motionSw"><i></i>Motion</button> &nbsp; <button class="switch" type="button" role="switch" aria-checked="false" id="soundSw"><i></i>Ball sounds</button></span>
+ </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="shTitle" data-lenis-prevent>
+ <div class="in" id="shIn"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!--DATA-->
+<!--VENDOR-->

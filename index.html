@@ -1,957 +1,980 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- ===================================================== -->
-    <!-- PICKLEBALL HUB | LOCKED MASTER BRAND SYSTEM -->
-    <!-- INDEX.HTML PART 1 -->
-    <!-- HEAD + NAVBAR + HERO ONLY -->
-    <!-- ===================================================== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickleball Hub · Play. Connect. Compete. Grow.</title>
+<meta name="description" content="Pickleball Hub is an indoor pickleball club with 8 premium courts, clinics, leagues, tournaments and a community lounge. A portfolio demo told as one rally: follow the ball through the hall, then browse this week's sessions and pick a membership.">
 
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f14'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23dcf23c'/%3E%3Cg fill='%230b0f14'%3E%3Ccircle cx='26' cy='26' r='2.6'/%3E%3Ccircle cx='38' cy='27' r='2.6'/%3E%3Ccircle cx='32' cy='36' r='2.6'/%3E%3Ccircle cx='24' cy='38' r='2.2'/%3E%3Ccircle cx='40' cy='39' r='2.2'/%3E%3C/g%3E%3C/svg%3E">
+<script>/* quality tier, saved motion preference and reduced motion, decided before anything paints */
+(function(){var d=document.documentElement,h=location.hash,n=navigator,c=n.connection,dm=n.deviceMemory,hc=n.hardwareConcurrency,s=2,why=[],f=h.match(/tier=?(high|medium|low)/);
+ d.classList.add('js');
+ if(hc&&hc<=2||dm&&dm<=2){s=0;why.push(dm&&dm<=2?dm+' GB memory':hc+' processor cores')}else if(hc&&hc<=4&&dm&&dm<=4){s=1;why.push(dm+' GB memory, '+hc+' cores')}
+ if(c&&(c.saveData||/2g$/.test(c.effectiveType||''))){s=0;why.push('data saver or a 2G connection')}
+ if(f){s=['low','medium','high'].indexOf(f[1]);why=['set in the page address']}
+ var T=['low','medium','high'][s];window.PH_Q={tier:T,step:[4,2,1][s],dpr:[1,1.5,2][s],blend:s>0,why:why.join(', ')||'no sign of a slow device'};d.setAttribute('data-tier',T);
+ var pm=null;try{pm=localStorage.getItem('ph-motion')}catch(e){}
+ var os=false;try{os=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+ var test=/harness|selftest/.test(h);window.PH_PREF={motionOff:pm==='off',os:os};
+ if(/reduce/.test(h)||(!test&&(pm==='off'||(os&&pm!=='on'))))d.classList.add('rm');
+})();</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root{
+ --night:#0b0f14;--night2:#121923;--night3:#1a2330;--blue:#1f4f9a;--blue2:#163c78;--green:#1d5e4a;--line:#f2f1ea;--ball:#dcf23c;--coral:#ff5b3a;
+ --mut:rgba(242,241,234,.72);--faint:rgba(242,241,234,.14);--hair:rgba(242,241,234,.1);
+ --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+ --disp:'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif;--body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --pad:clamp(18px,4vw,56px);--r:18px;--hdr:68px;
+}
+*{box-sizing:border-box}
+html{background:var(--night);color:var(--line);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 var(--body);background:var(--night);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ball);color:var(--night);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s var(--ease-out)}
+.skip:focus{top:12px}
+.disp{font-family:var(--disp);font-weight:850;font-stretch:112%;font-variation-settings:'wdth' 112;letter-spacing:-.01em;text-transform:uppercase;line-height:.92}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ball)}
 
-    <title>Pickleball Hub | Play. Connect. Compete. Grow.</title>
+/* buttons: press shrinks a touch, hover only where there is a mouse */
+.btn{--bg:var(--ball);--fg:var(--night);display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--bg);color:var(--fg);font:700 15px/1 var(--body);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease;-webkit-tap-highlight-color:transparent;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn.ghost{--bg:transparent;--fg:var(--line);box-shadow:inset 0 0 0 1.5px rgba(242,241,234,.45)}
+.btn.dark{--bg:var(--night);--fg:var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+@media (hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 0 0 4px rgba(220,242,60,.22)}.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--line)}}
 
-    <meta name="description" content="More than a court. A community where players of all levels come together to play, compete, and grow.">
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:40;height:var(--hdr);display:flex;align-items:center;gap:22px;padding:0 var(--pad);transition:background-color 300ms ease,box-shadow 300ms ease}
+.hdr.solid{background:rgba(11,15,20,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--hair)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 19px/1 var(--disp);font-stretch:118%;font-variation-settings:'wdth' 118;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.logo i{width:20px;height:20px;border-radius:50%;background:var(--ball);box-shadow:inset -3px -3px 0 rgba(0,0,0,.14);position:relative}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--night) 1.4px,transparent 1.6px),radial-gradient(circle at 75% 40%,var(--night) 1.4px,transparent 1.6px),radial-gradient(circle at 45% 80%,var(--night) 1.4px,transparent 1.6px)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:9px 12px;border-radius:999px;text-decoration:none;font:600 14px/1 var(--body);color:var(--mut);transition:color 200ms ease,background-color 200ms ease}
+.nav a[aria-current="true"]{color:var(--line);background:var(--faint)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--line)}}
+.hdr .btn{min-height:42px;padding:0 18px;font-size:14px}
+.menub{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:0;background:var(--faint);cursor:pointer}
+.menub span{display:block;width:18px;height:2px;background:var(--line);margin:4px auto;border-radius:2px}
+@media (max-width:1080px){.nav{display:none}.menub{display:block}.hdr .join{display:none}}
+.mnav{position:fixed;inset:0;z-index:60;background:rgba(11,15,20,.97);display:flex;flex-direction:column;padding:90px var(--pad) 40px;gap:6px;opacity:0;visibility:hidden;transition:opacity 250ms var(--ease-out),visibility 0s linear 250ms}
+.mnav.on{opacity:1;visibility:visible;transition:opacity 300ms var(--ease-out)}
+.mnav a{font:850 34px/1.15 var(--disp);font-stretch:110%;text-transform:uppercase;text-decoration:none;padding:6px 0;transform:translateY(10px);opacity:0;transition:transform 400ms var(--ease-out),opacity 400ms var(--ease-out)}
+.mnav.on a{transform:none;opacity:1}
+.mnav .btn{margin-top:18px;align-self:flex-start}
+.mnav .x{position:absolute;right:var(--pad);top:12px;width:44px;height:44px;border:0;border-radius:12px;background:var(--faint);font-size:24px;cursor:pointer}
 
-    <!-- FAVICON -->
-    <link rel="icon" type="image/png" href="assets/favicon.png">
+/* ---------------- the rally (scroll story) ---------------- */
+#story{position:relative}
+.stage{position:relative}
+#court{display:none}
+.shot{position:relative;min-height:100svh;display:grid;align-content:end;padding:calc(var(--hdr) + 20px) var(--pad) 48px;overflow:hidden;isolation:isolate}
+.shot>.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.shot::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,15,20,.55),rgba(11,15,20,0) 30%,rgba(11,15,20,0) 55%,rgba(11,15,20,.82))}
+.hl{display:flex;justify-content:space-between;gap:24vw;align-items:center}
+.hl h2,.hl .h{margin:0;font-size:calc(clamp(44px,8.4vw,132px) * var(--k,1))}
+.hl .r{text-align:right}
+.copy{max-width:420px;margin:18px 0 0;color:var(--mut);font-size:17px}
+.meta{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.cnt{font:800 13px/1 var(--disp);font-stretch:118%;letter-spacing:.08em;padding:7px 10px;border-radius:8px;background:rgba(11,15,20,.6);box-shadow:inset 0 0 0 1px var(--hair);font-variant-numeric:tabular-nums}
+.cnt b{color:var(--ball)}
+.hero h1{margin:0;font-size:clamp(44px,8.8vw,140px)}
+.hero .hl{align-items:flex-start}
+.hero .sub{margin:22px auto 0;max-width:520px;text-align:center;color:var(--mut);font-size:18px}
+.hero .ctas{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.hero{align-content:center}
+.scrollhint{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.scrollhint i{width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(242,241,234,.5);position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ball);animation:hint 1.8s var(--ease-io) infinite}
+@keyframes hint{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.rm .scrollhint i::after{animation:none}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{padding:8px 12px;border-radius:999px;background:rgba(11,15,20,.6);box-shadow:inset 0 0 0 1px var(--hair);font:600 14px/1 var(--body)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:22px;background:var(--hair);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--hair)}
+.board div{background:rgba(11,15,20,.86);padding:18px 16px}
+.board b{display:block;font:900 clamp(34px,4.6vw,64px)/1 var(--disp);font-stretch:96%;font-variant-numeric:tabular-nums;color:var(--ball)}
+.board span{display:block;margin-top:8px;font:600 13px/1.2 var(--body);color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:760px){.board{grid-template-columns:repeat(2,1fr)}.hl{flex-direction:column;align-items:flex-start;gap:0}.hl .r{text-align:left}}
 
-    <!-- OPEN GRAPH -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Pickleball Hub">
-    <meta property="og:description" content="Play. Connect. Compete. Grow.">
-    <meta property="og:image" content="assets/og-image.jpg">
+/* motion mode: one sticky stage, the canvas fills it, the text layers sit on top */
+.mo #story{height:var(--story-h,1200vh)}
+.mo .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.mo #court{display:block;position:absolute;inset:0;width:100%;height:100%}
+.mo .shot{position:absolute;inset:0;min-height:0;padding:0;pointer-events:none;display:block;overflow:visible}
+.mo .shot::after,.mo .shot>.poster{display:none}
+.mo .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,15,20,.62) 0,rgba(11,15,20,0) 26%,rgba(11,15,20,0) 58%,rgba(11,15,20,.78) 100%)}
+.mo .shot .hl{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-58%)}
+.mo .shot .foot{position:absolute;left:var(--pad);bottom:max(40px,6vh);right:var(--pad)}
+.mo .hero .hl{top:calc(var(--hdr) + 5vh);transform:none}
+.mo .hero .foot{left:0;right:0;bottom:max(34px,5vh)}
+.mo .shot.on{pointer-events:auto}
+.mo .shot.on .hl,.mo .shot.on .foot{pointer-events:none}
+.mo .shot.on .btn,.mo .shot.on a{pointer-events:auto}
+/* words rise in one by one; they leave faster than they arrive */
+.mo .w{display:inline-block;opacity:0;transform:translateY(55%);filter:blur(6px);transition:transform 180ms var(--ease-out),opacity 160ms ease,filter 160ms ease}
+.mo .shot.on .w{opacity:1;transform:none;filter:blur(0);transition:transform 620ms var(--ease-out),opacity 420ms var(--ease-out),filter 420ms var(--ease-out);transition-delay:var(--d,0ms)}
+.mo .fade{opacity:0;transform:translateY(10px);transition:opacity 160ms ease,transform 180ms var(--ease-out)}
+.mo .shot.on .fade{opacity:1;transform:none;transition:opacity 500ms var(--ease-out) 220ms,transform 600ms var(--ease-out) 220ms}
+.mo .hl .stretch{font-variation-settings:'wdth' var(--wd,112);font-stretch:calc(var(--wd,112) * 1%)}
+.mo .tour .hl{top:calc(var(--hdr) + 4vh);transform:none}
+.mo .board div{opacity:.25;transition:opacity 300ms ease}
+.mo .board div.lit{opacity:1}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;opacity:0;transition:opacity 260ms ease;will-change:transform}
+.pin.on{opacity:1}
+.pin i{width:12px;height:12px;border-radius:50%;background:var(--ball);box-shadow:0 0 0 4px rgba(220,242,60,.25),0 0 0 9px rgba(220,242,60,.08)}
+.pin span{padding:7px 11px;border-radius:9px;background:rgba(11,15,20,.82);box-shadow:inset 0 0 0 1px var(--hair);font:700 13px/1 var(--body);white-space:nowrap}
+.mo .shot.tour .facts{display:none}
+.lights{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 500ms ease}
+@media (max-width:760px) and (orientation:portrait){
+ .mo .shot .hl{top:calc(var(--hdr) + 3vh);transform:none}
+ .mo .shot .hl h2,.mo .shot .hl .h{font-size:clamp(40px,12.5vw,68px)}
+ .mo .hero h1{font-size:clamp(40px,13vw,72px)}
+ .copy{font-size:15.5px}
+}
 
-    <!-- TWITTER -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pickleball Hub">
-    <meta name="twitter:description" content="Play. Connect. Compete. Grow.">
-    <meta name="twitter:image" content="assets/og-image.jpg">
+/* ---------------- sections after the rally ---------------- */
+section.blk{position:relative;padding:clamp(80px,12vw,150px) var(--pad);scroll-margin-top:var(--hdr)}
+.blk h2.disp{font-size:clamp(40px,6.4vw,92px);margin:10px 0 0}
+.lede{max-width:560px;color:var(--mut);margin:16px 0 0}
+.wrap{max-width:1240px;margin:0 auto}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 700ms var(--ease-out),transform 800ms var(--ease-out);transition-delay:var(--d,0ms)}
+.rv.in,.rm .rv,html:not(.js) .rv{opacity:1;transform:none}
 
-    <!-- GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+/* events board */
+#events{background:linear-gradient(180deg,var(--night) 0,#0d1520 100%)}
+.ehead{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+.filters{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:999px;background:var(--night2);box-shadow:inset 0 0 0 1px var(--hair);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{position:relative;z-index:1;border:0;background:none;padding:11px 16px;border-radius:999px;font:700 14px/1 var(--body);color:var(--mut);cursor:pointer;white-space:nowrap;transition:color 200ms ease}
+.filters button[aria-pressed="true"]{color:var(--night)}
+.filters .pill{position:absolute;z-index:0;top:0;left:0;height:0;border-radius:999px;background:var(--ball);transition:transform 320ms var(--ease-io),width 320ms var(--ease-io),height 320ms var(--ease-io)}
+/* phones: all five tabs in view on two rows, none hidden off the edge */
+@media (max-width:640px){.ehead{gap:18px}.ehead>div:first-child,.filters{width:100%}
+ .filters{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;border-radius:24px;overflow:visible}
+ .filters button{grid-column:span 2;padding:12px 4px;font-size:13.5px;min-height:44px;text-align:center}
+ .filters button:nth-of-type(n+4){grid-column:span 3}}
+.rm .filters .pill{transition:none}
+.cards{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;min-height:200px}
+.card{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px;border-radius:var(--r);background:var(--night2);box-shadow:inset 0 0 0 1px var(--hair);transition:transform 260ms var(--ease-out),box-shadow 260ms ease}
+.card.enter{opacity:0;transform:translateY(12px)}
+.card .dt{width:62px;text-align:center;border-radius:12px;background:var(--night3);padding:9px 0 10px;align-self:start}
+.card .dt b{display:block;font:900 28px/1 var(--disp);font-variant-numeric:tabular-nums}
+.card .dt span{display:block;font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:5px}
+.card h3{margin:0;font:800 19px/1.2 var(--disp);font-stretch:104%}
+.card .tm{margin:6px 0 0;color:var(--mut);font-size:15px}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:7px;background:var(--faint);color:var(--line)}
+.tag.t-tournament{background:rgba(255,91,58,.18);color:#ffb3a3}.tag.t-clinic{background:rgba(31,79,154,.45)}.tag.t-league{background:rgba(29,94,74,.6)}
+.tag.today{background:var(--coral);color:var(--night)}
+.card .row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--hair)}
+.card .spots{font-size:14px;color:var(--mut)}
+.card .btn{min-height:40px;padding:0 18px;font-size:14px}
+.card.joined .btn{--bg:var(--faint);--fg:var(--line)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(242,241,234,.22)}}
+.empty{color:var(--mut);grid-column:1/-1}
+.allnote{margin-top:22px;color:var(--mut);font-size:14px}
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+/* community */
+#community{background:#0d1520}
+.grid4{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:34px}
+.tile{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--night2);aspect-ratio:4/3}
+.tile:first-child{grid-row:span 2;aspect-ratio:auto}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease-out)}
+.tile figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:9px 12px;border-radius:10px;background:rgba(11,15,20,.78);backdrop-filter:blur(8px);font:600 14px/1.3 var(--body)}
+.tile.noimg{background:radial-gradient(circle at 40% 40%,var(--blue2),var(--night2))}
+@media (hover:hover) and (pointer:fine){.tile:hover img{transform:scale(1.04)}}
+@media (max-width:760px){.grid4{grid-template-columns:1fr 1fr}.tile:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
 
-    <!-- REMIX ICONS -->
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+/* membership and the paddle */
+#membership{background:radial-gradient(1200px 600px at 30% 40%,rgba(31,79,154,.35),transparent 60%),var(--night)}
+.mgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:30px}
+.pstage{position:relative;aspect-ratio:1/1.05;max-height:78vh;touch-action:pan-y;cursor:grab;user-select:none}
+.pstage:active{cursor:grabbing}
+.pstage canvas{position:absolute;inset:0;width:100%;height:100%}
+.pstage::after{content:"";position:absolute;left:22%;right:22%;bottom:4%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+.pstage .fallback{position:absolute;inset:8% 22%;display:block;transform:rotate(-9deg)}
+.pstage.gl .fallback{display:none}
+.pstage .hint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font:600 13px/1 var(--body);letter-spacing:.06em;color:var(--mut)}
+.tiers{display:grid;gap:10px}
+.tier{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;text-align:left;width:100%;padding:18px 20px;border:0;border-radius:var(--r);background:var(--night2);box-shadow:inset 0 0 0 1px var(--hair);cursor:pointer;transition:box-shadow 220ms ease,background-color 220ms ease,transform 160ms var(--ease-out)}
+.tier:active{transform:scale(.985)}
+.tier[aria-checked="true"]{background:var(--night3);box-shadow:inset 0 0 0 2px var(--ball)}
+.tier .nm{font:850 22px/1.1 var(--disp);font-stretch:108%;text-transform:uppercase}
+.tier .tg{grid-column:1;color:var(--mut);font-size:15px}
+.tier .pr{grid-row:1/3;grid-column:2;text-align:right;font:900 30px/1 var(--disp);font-variant-numeric:tabular-nums}
+.tier .pr small{display:block;font:600 12px/1 var(--body);color:var(--mut);margin-top:5px}
+.incl{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}
+.incl li{display:flex;gap:10px;align-items:baseline}
+.incl li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--ball);transform:translateY(-1px)}
+.demo-note{font-size:13px;color:var(--mut);margin-top:16px}
+.mjoin{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.mgrid{grid-template-columns:1fr}.pstage{max-height:none;width:min(100%,440px);margin:0 auto}}
 
-    <!-- STYLES -->
-    <link rel="stylesheet" href="styles.css">
+/* contact */
+#contact{background:linear-gradient(180deg,var(--night),#0a0d11)}
+.cgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,72px);margin-top:30px}
+.cinfo dl{margin:0;display:grid;gap:18px}
+.cinfo dt{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.cinfo dd{margin:6px 0 0;font-size:18px}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 12px;border-radius:999px;font:700 13px/1 var(--body);background:var(--faint)}
+.open i{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.open.yes i{background:var(--ball);box-shadow:0 0 0 4px rgba(220,242,60,.2)}
+form.f{display:grid;gap:14px;padding:24px;border-radius:var(--r);background:var(--night2);box-shadow:inset 0 0 0 1px var(--hair)}
+.f label{display:grid;gap:7px;font:600 14px/1.2 var(--body)}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:0;background:var(--night);box-shadow:inset 0 0 0 1px rgba(242,241,234,.18);transition:box-shadow 160ms ease}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--ball)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f .err{color:#ffb3a3;font-size:13px;min-height:1em}
+@media (max-width:760px){.cgrid{grid-template-columns:1fr}.f .two{grid-template-columns:1fr}}
+
+footer{padding:80px var(--pad) 40px;background:#07090c;overflow:hidden}
+footer .big{font-size:clamp(38px,7.6vw,120px);margin:0}
+footer .big span{color:var(--ball)}
+.fbar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:46px;padding-top:24px;border-top:1px solid var(--hair);color:var(--mut);font-size:14px}
+.switch{display:inline-flex;align-items:center;gap:10px;border:0;background:none;color:var(--mut);cursor:pointer;font:600 14px/1 var(--body);padding:8px 0}
+.switch i{width:38px;height:22px;border-radius:999px;background:var(--faint);position:relative;transition:background-color 200ms ease}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--line);transition:transform 200ms var(--ease-out)}
+.switch[aria-checked="true"] i{background:var(--ball)}
+.switch[aria-checked="true"] i::after{transform:translateX(16px);background:var(--night)}
+.restball{position:relative;height:60px;margin-top:20px}
+.restball i{position:absolute;left:var(--bx,60%);bottom:0;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#efff8a,var(--ball) 45%,#a8bb1f);box-shadow:0 10px 18px rgba(0,0,0,.5);transform:rotate(var(--br,0deg))}
+.restball i::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 35%,rgba(11,15,20,.75) 3px,transparent 3.5px),radial-gradient(circle at 68% 30%,rgba(11,15,20,.75) 3px,transparent 3.5px),radial-gradient(circle at 50% 66%,rgba(11,15,20,.75) 3px,transparent 3.5px),radial-gradient(circle at 20% 72%,rgba(11,15,20,.6) 2.5px,transparent 3px),radial-gradient(circle at 82% 68%,rgba(11,15,20,.6) 2.5px,transparent 3px)}
+
+/* join sheet: rises from the bottom, leaves faster than it arrives */
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(560px,100%);max-height:88vh;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--night2);color:var(--line);box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translateY(100%);transition:transform 240ms var(--ease-out),overlay 240ms allow-discrete,display 240ms allow-discrete}
+dialog.sheet[open]{transform:none;transition:transform 420ms var(--ease-drawer),overlay 420ms allow-discrete,display 420ms allow-discrete}
+@starting-style{dialog.sheet[open]{transform:translateY(100%)}}
+dialog.sheet::backdrop{background:rgba(0,0,0,0);transition:background-color 240ms ease,overlay 240ms allow-discrete,display 240ms allow-discrete}
+dialog.sheet[open]::backdrop{background:rgba(0,0,0,.55)}
+@starting-style{dialog.sheet[open]::backdrop{background:rgba(0,0,0,0)}}
+.rm dialog.sheet,.rm dialog.sheet[open]{transition:none;transform:none}
+.sheet .in{padding:26px 24px 30px;overflow:auto;max-height:88vh}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--faint);margin:-12px auto 16px}
+.sheet h3{margin:6px 0 0;font:850 26px/1.1 var(--disp);font-stretch:108%;text-transform:uppercase}
+.sheet .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border:0;border-radius:12px;background:var(--faint);font-size:22px;cursor:pointer}
+.sheet .det{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0;color:var(--mut);font-size:15px}
+.sheet .det dt{color:var(--line);font-weight:700}
+.sheet .det dd{margin:0}
+.sheet .done{text-align:center;padding:10px 0}
+.sheet .done .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;background:var(--ball);display:grid;place-items:center}
+.toast{position:fixed;left:50%;bottom:22px;z-index:70;transform:translate(-50%,140%);padding:12px 18px;border-radius:12px;background:var(--line);color:var(--night);font:700 14px/1.3 var(--body);transition:transform 300ms var(--ease-out);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+
+/* self-test panel */
+#harnessOut{position:fixed;inset:auto 12px 12px auto;z-index:90;width:min(520px,calc(100% - 24px));max-height:70vh;overflow:auto;padding:16px;border-radius:14px;background:#fff;color:#111;font:13px/1.4 ui-monospace,Menlo,monospace;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#harnessOut table{border-collapse:collapse;width:100%}#harnessOut td{border-top:1px solid #ddd;padding:4px 6px;vertical-align:top}
+#harnessOut .ok{color:#0a7a2f;font-weight:700}#harnessOut .bad{color:#b3261e;font-weight:700}
+/* phones and tablets: no blur behind the header or on the rising words, since blurring over a moving picture is what makes a phone stutter */
+@media (pointer:coarse){.hdr.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,15,20,.94)}
+ .mo .w,.mo .shot.on .w{filter:none}.tile figcaption{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,15,20,.88)}
+ .mo .stage{contain:strict}.mo #court{transform:translateZ(0)}}
+</style>
 </head>
-
 <body>
-
-    <!-- ===================================================== -->
-    <!-- NAVBAR -->
-    <!-- ===================================================== -->
-
-    <header class="header">
-
-        <nav class="navbar container">
-
-            <a href="#" class="logo">
-                <img
-                    src="assets/logo-header.png"
-                    alt="Pickleball Hub"
-                >
-            </a>
-
-            <ul class="nav-links">
-
-                <li>
-                    <a href="#home" class="active">
-                        Home
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#play">
-                        Play
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#events">
-                        Events
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#programs">
-                        Programs
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#membership">
-                        Membership
-                    </a>
-                </li>
-
-                <li>
-    <a href="#community">
-        Community
-    </a>
-</li>
-
-                <li>
-                    <a href="#contact">
-                        Contact
-                    </a>
-                </li>
-
-            </ul>
-
-            <a href="#membership" class="btn btn-primary nav-cta">
-                Join The Hub
-            </a>
-
-            <button
-                class="mobile-toggle"
-                id="mobileToggle"
-                aria-label="Open Menu"
-            >
-                <i class="ri-menu-line"></i>
-            </button>
-
-        </nav>
-
-    </header>
-<div class="mobile-menu" id="mobileMenu">
-
-    <a href="#home">Home</a>
-
-    <a href="#play">Play</a>
-
-    <a href="#events">Events</a>
-
-    <a href="#programs">Programs</a>
-
-    <a href="#membership">Membership</a>
-
-    <a href="#community">Community</a>
-
-    <a href="#contact">Contact</a>
-
+<a class="skip" href="#events">Skip to this week's events</a>
+<header class="hdr" id="hdr">
+ <a class="logo" href="#top" data-go="0"><i aria-hidden="true"></i>Pickleball Hub</a>
+ <nav class="nav" aria-label="Main">
+  <a href="#top" data-go="0">Home</a>
+  <a href="#play" data-go="2">Play</a>
+  <a href="#events">Events</a>
+  <a href="#events" data-filter="clinics">Programs</a>
+  <a href="#membership">Membership</a>
+  <a href="#community">Community</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <a class="btn join" href="#membership">Join The Hub</a>
+ <button class="menub" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+</header>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+ <button class="x" type="button" aria-label="Close menu">×</button>
+ <a href="#top" data-go="0">Home</a><a href="#play" data-go="2">Play</a><a href="#events">Events</a><a href="#events" data-filter="clinics">Programs</a><a href="#membership">Membership</a><a href="#community">Community</a><a href="#contact">Contact</a>
+ <a class="btn" href="#membership">Join The Hub</a>
 </div>
 
-    <!-- ===================================================== -->
-    <!-- HERO -->
-    <!-- ===================================================== -->
-
-    <section id="home" class="hero">
-
-        <!-- Background Facility -->
-        <div class="hero-bg">
-
-            <img
-                src="assets/hero-bg.jpg"
-                alt="Pickleball Facility"
-            >
-
-            <div class="hero-overlay"></div>
-
-        </div>
-
-        <div class="container hero-container">
-
-            <!-- LEFT CONTENT -->
-            <div class="hero-content">
-
-                <h1 class="hero-title">
-
-                    <span>PLAY.</span>
-
-                    <span>CONNECT.</span>
-
-                    <span>COMPETE.</span>
-
-                    <span class="grow">
-                        GROW.
-                    </span>
-
-                </h1>
-
-                <p class="hero-description">
-
-                    More than a court. A community where
-                    players of all levels come together
-                    to play, compete, and grow.
-
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#community" class="btn btn-primary">
-                        Join The Community
-                        <i class="ri-arrow-right-line"></i>
-                    </a>
-
-                    <a href="#events" class="btn btn-secondary">
-                        Explore Events
-                        <i class="ri-arrow-right-line"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- RIGHT HERO BALL -->
-            <div class="hero-visual">
-
-                <img
-                    src="assets/hero-ball.png"
-                    alt="Pickleball"
-                    class="hero-ball"
-                >
-
-            </div>
-
-            <!-- SOCIAL COLUMN -->
-            <div class="hero-social">
-
-                <a href="#">
-                    <i class="ri-instagram-line"></i>
-                </a>
-
-                <a href="#">
-                    <i class="ri-facebook-fill"></i>
-                </a>
-
-            </div>
-
-            <!-- SCROLL INDICATOR -->
-            <div class="scroll-indicator">
-
-                <span>
-                    Scroll
-                </span>
-
-                <div class="scroll-line"></div>
-
-            </div>
-
-        </div>
-
-    </section>
-    <!-- ===================================================== -->
-    <!-- WHY PICKLEBALL HUB -->
-    <!-- ===================================================== -->
-
-    <section id="play" class="why-hub section">
-
-        <div class="container">
-
-            <div class="section-heading">
-
-                <h2>
-                    WHY PICKLEBALL
-                    <span>HUB?</span>
-                </h2>
-
-            </div>
-
-            <div class="why-grid">
-
-                <!-- CARD 1 -->
-                <article class="why-card">
-
-                    <div class="why-icon">
-                        <i class="ri-ping-pong-line"></i>
-                    </div>
-
-                    <h3>PLAY</h3>
-
-                    <p>
-                        Premium indoor courts built
-                        for performance and comfort.
-                    </p>
-
-                </article>
-
-                <!-- CARD 2 -->
-                <article class="why-card">
-
-                    <div class="why-icon">
-                        <i class="ri-team-line"></i>
-                    </div>
-
-                    <h3>CONNECT</h3>
-
-                    <p>
-                        Meet new people and become
-                        part of a welcoming community.
-                    </p>
-
-                </article>
-
-                <!-- CARD 3 -->
-                <article class="why-card">
-
-                    <div class="why-icon">
-                        <i class="ri-trophy-line"></i>
-                    </div>
-
-                    <h3>COMPETE</h3>
-
-                    <p>
-                        Leagues, tournaments, and
-                        events for every skill level.
-                    </p>
-
-                </article>
-
-                <!-- CARD 4 -->
-                <article class="why-card">
-
-                    <div class="why-icon">
-                        <i class="ri-line-chart-line"></i>
-                    </div>
-
-                    <h3>GROW</h3>
-
-                    <p>
-                        Coaching, clinics, and
-                        programs to elevate your game.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- YOUR PICKLEBALL JOURNEY -->
-    <!-- ===================================================== -->
-
-    <section id="journey" class="journey section">
-
-        <div class="container">
-
-    <div class="journey-visual">
-
-        <img
-            src="assets/journey-player.png"
-            alt="Pickleball Journey"
-        >
-
-    </div>
-
-    <div class="journey-card">
-
-                <h2>
-                    YOUR PICKLEBALL
-                    <br>
-                    JOURNEY
-                </h2>
-
-                <div class="journey-steps">
-
-                    <div class="journey-step active">
-
-                        <div class="step-icon">
-                            <i class="ri-search-line"></i>
-                        </div>
-
-                        <h4>DISCOVER</h4>
-
-                        <span>
-                            Find the Hub
-                        </span>
-
-                    </div>
-
-                    <div class="journey-step">
-
-                        <div class="step-icon">
-                            <i class="ri-ping-pong-line"></i>
-                        </div>
-
-                        <h4>PLAY</h4>
-
-                        <span>
-                            Hit the court
-                        </span>
-
-                    </div>
-
-                    <div class="journey-step">
-
-                        <div class="step-icon">
-                            <i class="ri-team-line"></i>
-                        </div>
-
-                        <h4>CONNECT</h4>
-
-                        <span>
-                            Meet people
-                        </span>
-
-                    </div>
-
-                    <div class="journey-step">
-
-                        <div class="step-icon">
-                            <i class="ri-trophy-line"></i>
-                        </div>
-
-                        <h4>COMPETE</h4>
-
-                        <span>
-                            Join events
-                        </span>
-
-                    </div>
-
-                    <div class="journey-step">
-
-                        <div class="step-icon">
-                            <i class="ri-line-chart-line"></i>
-                        </div>
-
-                        <h4>GROW</h4>
-
-                        <span>
-                            Level up
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- BUILT FOR THE GAME -->
-    <!-- ===================================================== -->
-
-    <section id="programs" class="built-game section">
-
-        <div class="container">
-
-            <div class="built-wrapper">
-
-                <!-- LEFT IMAGE -->
-                <div class="built-image">
-
-                    <img
-                        src="assets/facility-01.jpg"
-                        alt="Pickleball Hub Facility"
-                    >
-
-                </div>
-
-                <!-- RIGHT FEATURES -->
-                <div class="built-content">
-
-                    <h2>
-                        BUILT FOR
-                        THE GAME
-                    </h2>
-
-                    <div class="built-features">
-
-                        <div class="feature-box">
-                            <i class="ri-sun-line"></i>
-                            <span>
-                                Premium Indoor Courts
-                            </span>
-                        </div>
-
-                        <div class="feature-box">
-                            <i class="ri-lightbulb-line"></i>
-                            <span>
-                                Climate Controlled
-                            </span>
-                        </div>
-
-                        <div class="feature-box">
-                            <i class="ri-team-line"></i>
-                            <span>
-                                Community Lounge
-                            </span>
-                        </div>
-
-                        <div class="feature-box">
-                            <i class="ri-calendar-event-line"></i>
-                            <span>
-                                Event Space
-                            </span>
-                        </div>
-
-                        <div class="feature-box">
-                            <i class="ri-shopping-bag-line"></i>
-                            <span>
-                                Pro Shop
-                            </span>
-                        </div>
-
-                        <div class="feature-box">
-                            <i class="ri-customer-service-line"></i>
-                            <span>
-                                Ample Parking
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- WHAT'S HAPPENING AT THE HUB -->
-    <!-- ===================================================== -->
-
-    <section class="events section" id="events">
-
-        <div class="container">
-
-            <div class="events-wrapper">
-
-                <div class="events-content">
-
-                    <h2>
-                        WHAT'S HAPPENING
-                        <br>
-                        AT THE HUB
-                    </h2>
-
-                    <div class="events-tabs">
-
-                        <span class="active">TODAY</span>
-                        <span>THIS WEEK</span>
-                        <span>THIS MONTH</span>
-                        <span>TOURNAMENTS</span>
-                        <span>CLINICS</span>
-
-                    </div>
-
-                    <div class="events-list">
-
-                        <div class="event-item">
-
-                            <div class="event-date">
-                                <span>MAY</span>
-                                <strong>24</strong>
-                            </div>
-
-                            <div class="event-info">
-                                <h4>Social Play Open Gym</h4>
-                                <span>6:00 PM – 9:00 PM</span>
-                            </div>
-
-                            <a href="#" class="event-link">
-                                JOIN
-                            </a>
-
-                        </div>
-
-                        <div class="event-item">
-
-                            <div class="event-date">
-                                <span>MAY</span>
-                                <strong>25</strong>
-                            </div>
-
-                            <div class="event-info">
-                                <h4>Beginner Clinic</h4>
-                                <span>10:00 AM – 12:00 PM</span>
-                            </div>
-
-                            <a href="#" class="event-link">
-                                JOIN
-                            </a>
-
-                        </div>
-
-                        <div class="event-item">
-
-                            <div class="event-date">
-                                <span>MAY</span>
-                                <strong>26</strong>
-                            </div>
-
-                            <div class="event-info">
-                                <h4>DUPR League Night</h4>
-                                <span>7:00 PM – 10:00 PM</span>
-                            </div>
-
-                            <a href="#" class="event-link">
-                                JOIN
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <a href="#" class="btn btn-primary">
-                        View All Events
-                    </a>
-
-                </div>
-
-                <div class="events-image">
-
-                    <img
-                        src="assets/tournament-01.jpg"
-                        alt="Pickleball Player"
-                    >
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- COMMUNITY SPOTLIGHT -->
-    <!-- ===================================================== -->
-
-    <section id="community" class="community section">
-
-        <div class="container">
-
-            <div class="community-card">
-
-                <h2>
-                    COMMUNITY SPOTLIGHT
-                </h2>
-
-                <div class="community-grid">
-
-                    <img src="assets/community-01.jpg" alt="Community members playing pickleball">
-                    <img src="assets/community-02.jpg" alt="Players connecting at Pickleball Hub">
-                    <img src="assets/community-03.jpg" alt="Community event at Pickleball Hub">
-                    <img src="assets/community-04.jpg" alt="Pickleball Hub community gathering">
-
-                </div>
-
-                <a href="#" class="btn btn-primary">
-                    View The Moments
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- BY THE NUMBERS -->
-    <!-- ===================================================== -->
-
-    <section class="numbers section">
-
-        <div class="container">
-
-            <div class="numbers-card">
-
-                <h2>
-                    BY THE NUMBERS
-                </h2>
-
-                <div class="numbers-grid">
-
-                    <div class="stat-box">
-
-                        <span>500+</span>
-
-                        <p>
-                            Active Members
-                        </p>
-
-                    </div>
-
-                    <div class="stat-box">
-
-                        <span>25+</span>
-
-                        <p>
-                            Events Monthly
-                        </p>
-
-                    </div>
-
-                    <div class="stat-box">
-
-                        <span>8</span>
-
-                        <p>
-                            Premium Courts
-                        </p>
-
-                    </div>
-
-                    <div class="stat-box">
-
-                        <span>1000+</span>
-
-                        <p>
-                            Matches Played
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- JOIN THE HUB -->
-    <!-- ===================================================== -->
-
-    <section id="membership" class="join section">
-
-        <div class="container">
-
-            <div class="join-wrapper">
-
-                <div class="join-content">
-
-                    <h2>
-                        JOIN THE HUB
-                    </h2>
-
-                    <p>
-                        No matter your level,
-                        there's a place for you here.
-                    </p>
-
-                    <div class="membership-options">
-
-                        <div class="membership-card">
-
-                            <h4>
-                                New Player
-                            </h4>
-
-                            <span>
-                                Start your journey
-                            </span>
-
-                        </div>
-
-                        <div class="membership-card">
-
-                            <h4>
-                                Regular Player
-                            </h4>
-
-                            <span>
-                                Find your routine
-                            </span>
-
-                        </div>
-
-                        <div class="membership-card">
-
-                            <h4>
-                                Competitor
-                            </h4>
-
-                            <span>
-                                Take it to the next level
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                    <a href="#" class="btn btn-accent">
-                        Join The Community
-                    </a>
-
-                </div>
-
-                <div class="join-image">
-
-                    <img
-                        src="assets/join-player.jpg"
-                        alt="Pickleball Athlete"
-                    >
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ===================================================== -->
-    <!-- CONTACT -->
-    <!-- ===================================================== -->
-
-    <section id="contact" class="contact section">
-
-        <div class="container">
-
-            <div class="contact-wrapper">
-
-                <div class="contact-content">
-
-                    <h2>GET IN <span>TOUCH</span></h2>
-
-                    <p>
-                        Have questions about membership, events,
-                        or court bookings? We'd love to hear from you.
-                    </p>
-
-                    <div class="contact-details">
-
-                        <div class="contact-item">
-                            <i class="ri-map-pin-line"></i>
-                            <span>123 Pickleball Ave, Your City, ST 00000</span>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="ri-phone-line"></i>
-                            <span>(555) 123-4567</span>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="ri-mail-line"></i>
-                            <span>hello@pickleballhub.com</span>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="ri-time-line"></i>
-                            <span>Mon – Sun: 6:00 AM – 11:00 PM</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <form class="contact-form" onsubmit="handleFormSubmit(event)">
-
-                    <div class="form-group">
-                        <label for="contact-name" class="sr-only">Your Name</label>
-                        <input
-                            id="contact-name"
-                            type="text"
-                            placeholder="Your Name"
-                            autocomplete="name"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="contact-email" class="sr-only">Your Email</label>
-                        <input
-                            id="contact-email"
-                            type="email"
-                            placeholder="Your Email"
-                            autocomplete="email"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="contact-interest" class="sr-only">I'm interested in</label>
-                        <select id="contact-interest">
-                            <option value="" disabled selected>I'm interested in...</option>
-                            <option>Membership</option>
-                            <option>Court Booking</option>
-                            <option>Clinics & Programs</option>
-                            <option>Tournaments</option>
-                            <option>General Inquiry</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="contact-message" class="sr-only">Your Message</label>
-                        <textarea
-                            id="contact-message"
-                            placeholder="Your Message"
-                            rows="4"
-                            required
-                        ></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-                        Send Message
-                        <i class="ri-send-plane-line"></i>
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- FOOTER -->
-    <!-- ===================================================== -->
-
-<footer class="footer">
-
-    <div class="container footer-bar">
-
-        <div class="footer-message">
-            <h3>MORE THAN A COURT.</h3>
-            <span>A COMMUNITY.</span>
-        </div>
-
-        <div class="footer-brand">
-
-            <img
-                src="assets/logo-primary.png"
-                alt="Pickleball Hub"
-            >
-
-            <div class="footer-social">
-
-    <a href="#">
-        <i class="ri-instagram-line"></i>
-    </a>
-
-    <a href="#">
-        <i class="ri-facebook-fill"></i>
-    </a>
-
-    <a href="#">
-        <i class="ri-youtube-fill"></i>
-    </a>
-
-    <a href="#">
-        <i class="ri-mail-line"></i>
-    </a>
-
-</div>
-
-        </div>
-
-    </div>
-
+<main id="top">
+<section id="story" aria-label="The rally: an introduction to Pickleball Hub">
+ <div class="stage" id="stage">
+  <canvas id="court" aria-hidden="true"></canvas>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="pins" id="pins" aria-hidden="true"></div>
+
+  <article class="shot hero on" data-seg="0">
+   <img class="poster" src="assets/d/000.webp" alt="" loading="eager">
+   <h1 class="sr">Play. Connect. Compete. Grow.</h1>
+   <div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Play.</span><br><span class="w" style="--d:70ms">Connect.</span></div><div class="disp h r"><span class="w" style="--d:140ms">Compete.</span><br><span class="w" style="--d:200ms">Grow.</span></div></div>
+   <div class="foot">
+    <p class="sub fade">Indoor courts and a club for players of every level, from your first rally to league night.</p>
+    <div class="ctas fade"><a class="btn" href="#membership">Join The Community</a><a class="btn ghost" href="#events">Explore Events</a></div>
+    <div class="scrollhint fade" aria-hidden="true"><i></i>Scroll to serve</div>
+   </div>
+  </article>
+
+  <article class="shot" data-seg="1" id="discover">
+   <img class="poster" src="assets/d/030.webp" alt="A pickleball served high over the net in a floodlit indoor hall" loading="lazy">
+   <h2 class="sr">Find the Hub.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w stretch">Find</span></div><div class="disp h r stretch"><span class="w stretch" style="--d:80ms">the Hub.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>1</b> / 5</span><span class="eyebrow">Discover</span></div>
+   <p class="copy fade">Eight indoor courts under one roof, open from 6 in the morning to 11 at night. Bring a paddle or borrow one.</p></div>
+  </article>
+
+  <article class="shot" data-seg="2" id="play">
+   <img class="poster" src="assets/d/056.webp" alt="The ball bouncing on the far court, with a ring marking where it landed" loading="lazy">
+   <h2 class="sr">Hit the court.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Hit</span></div><div class="disp h r"><span class="w" style="--d:80ms">the court.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>2</b> / 5</span><span class="eyebrow">Play</span></div>
+   <p class="copy fade">Premium indoor courts built for performance and comfort.</p></div>
+  </article>
+
+  <article class="shot" data-seg="3" id="connect">
+   <img class="poster" src="assets/d/080.webp" alt="The return crossing back over the net toward the near court" loading="lazy">
+   <h2 class="sr">Meet people.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Meet</span></div><div class="disp h r"><span class="w" style="--d:80ms">people.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>3</b> / 5</span><span class="eyebrow">Connect</span></div>
+   <p class="copy fade">Meet new people and join a welcoming community, on the court and in the lounge after.</p></div>
+  </article>
+
+  <article class="shot" data-seg="4" id="compete">
+   <img class="poster" src="assets/d/106.webp" alt="A fast drive heading for the net, trailing a coral streak" loading="lazy">
+   <h2 class="sr">Join events.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Join</span></div><div class="disp h r"><span class="w" style="--d:80ms">events.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>4</b> / 5</span><span class="eyebrow">Compete</span></div>
+   <p class="copy fade">Leagues, tournaments and events for every skill level.</p></div>
+  </article>
+
+  <article class="shot" data-seg="5" id="grow">
+   <img class="poster" src="assets/d/140.webp" alt="A soft dink landing in the kitchen near the net" loading="lazy">
+   <h2 class="sr">Level up.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Level</span></div><div class="disp h r"><span class="w" style="--d:80ms">up.</span></div></div>
+   <div class="foot"><div class="meta fade"><span class="cnt">Shot <b>5</b> / 5</span><span class="eyebrow">Grow</span></div>
+   <p class="copy fade">Coaching, clinics and programs to improve your game.</p></div>
+  </article>
+
+  <article class="shot tour" data-seg="6" id="facility">
+   <img class="poster" src="assets/d/205.webp" alt="All eight courts seen from above, with the lounge, event space and pro shop alongside" loading="lazy">
+   <h2 class="sr">Built for the game.</h2><div class="hl" aria-hidden="true"><div class="disp h"><span class="w">Built for</span></div><div class="disp h r"><span class="w" style="--d:80ms">the game.</span></div></div>
+   <div class="foot">
+    <p class="copy fade">Everything a club night needs, under one roof.</p>
+    <ul class="facts fade" aria-label="Facility"><li>Premium indoor courts</li><li>Climate controlled</li><li>Community lounge</li><li>Event space</li><li>Pro shop</li><li>Ample parking</li></ul>
+    <div class="board fade" id="board" aria-label="By the numbers"></div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="blk" id="events" aria-labelledby="evh">
+ <div class="wrap">
+  <div class="ehead">
+   <div><p class="eyebrow rv">What's happening at the Hub</p><h2 class="disp rv" id="evh" style="--d:60ms">This week<br>on court.</h2></div>
+   <div class="filters rv" role="group" aria-label="Show events" id="filters" style="--d:120ms">
+    <span class="pill" aria-hidden="true"></span>
+    <button type="button" data-f="today" aria-pressed="false">Today</button>
+    <button type="button" data-f="week" aria-pressed="true">This Week</button>
+    <button type="button" data-f="month" aria-pressed="false">This Month</button>
+    <button type="button" data-f="tournaments" aria-pressed="false">Tournaments</button>
+    <button type="button" data-f="clinics" aria-pressed="false">Clinics</button>
+   </div>
+  </div>
+  <p class="sr" aria-live="polite" id="evlive"></p>
+  <ul class="cards" id="cards"><noscript><li class="card"><div class="dt" aria-hidden="true"><span>Weekly</span><b>6</b><span>AM</span></div><div><h3>Morning Open Play</h3><p class="tm">Every day, 6 AM to 9 AM · Courts 1 to 4</p><div class="tags"><span class="tag">All levels</span></div></div></li><li class="card"><div class="dt" aria-hidden="true"><span>Weekly</span><b>6</b><span>PM</span></div><div><h3>Social Play Open Gym</h3><p class="tm">Mondays, Wednesdays, Fridays, 6 PM to 9 PM · All 8 courts</p><div class="tags"><span class="tag">All levels</span></div></div></li><li class="card"><div class="dt" aria-hidden="true"><span>Weekly</span><b>10</b><span>AM</span></div><div><h3>Beginner Clinic</h3><p class="tm">Saturdays, 10 AM to 12 PM · Courts 5 and 6</p><div class="tags"><span class="tag">New players</span></div></div></li><li class="card"><div class="dt" aria-hidden="true"><span>Weekly</span><b>6:30</b><span>PM</span></div><div><h3>Intermediate Drills Clinic</h3><p class="tm">Thursdays, 6:30 PM to 8 PM · Courts 7 and 8</p><div class="tags"><span class="tag">3.0 to 3.5</span></div></div></li><li class="card"><div class="dt" aria-hidden="true"><span>Weekly</span><b>10</b><span>AM</span></div><div><h3>Kids and Family Clinic</h3><p class="tm">Sundays, 10 AM to 11:30 AM · Courts 1 and 2</p><div class="tags"><span class="tag">Ages 8 and up</span></div></div></li><li class="card"><div class="dt" aria-hidden="true"><span>Weekly</span><b>7</b><span>PM</span></div><div><h3>DUPR League Night</h3><p class="tm">Tuesdays, 7 PM to 10 PM · All 8 courts</p><div class="tags"><span class="tag">Rated players</span></div></div></li><li class="card"><div class="dt" aria-hidden="true"><span>Monthly</span><b>9</b><span>AM</span></div><div><h3>Hub Monthly Shootout</h3><p class="tm">Second Saturday of the month, 9 AM to 5 PM · All 8 courts</p><div class="tags"><span class="tag">All levels, by bracket</span></div></div></li><li class="card"><div class="dt" aria-hidden="true"><span>Monthly</span><b>1</b><span>PM</span></div><div><h3>Doubles Ladder Finals</h3><p class="tm">Last Sunday of the month, 1 PM to 6 PM · Courts 1 to 4</p><div class="tags"><span class="tag">Ladder players</span></div></div></li></noscript></ul>
+  <p class="allnote">Demo schedule. Joining a session here saves it in this browser only; nothing is booked or sent.</p>
+ </div>
+</section>
+
+<section class="blk" id="community" aria-labelledby="cmh">
+ <div class="wrap">
+  <p class="eyebrow rv">Community spotlight</p>
+  <h2 class="disp rv" id="cmh" style="--d:60ms">More than<br>a court.</h2>
+  <p class="lede rv" style="--d:120ms">The best part of a Hub night often happens after the last point: a bench full of bags, the lounge lights on, the score still up on the board.</p>
+  <div class="grid4">
+   <figure class="tile rv"><img src="assets/stills/lounge.webp" alt="The community lounge at night, with sofas and warm pendant lights beside the courts" loading="lazy" width="1200" height="900"><figcaption>The lounge, after league night</figcaption></figure>
+   <figure class="tile rv" style="--d:80ms"><img src="assets/stills/bench.webp" alt="Paddles, a ball and kit bags on a courtside bench" loading="lazy" width="1200" height="900"><figcaption>Bags down, paddles out</figcaption></figure>
+   <figure class="tile rv" style="--d:140ms"><img src="assets/stills/kitchen.webp" alt="A ball resting on the kitchen line" loading="lazy" width="1200" height="900"><figcaption>Right on the kitchen line</figcaption></figure>
+   <figure class="tile rv" style="--d:190ms"><img src="assets/stills/board.webp" alt="The Court 1 scoreboard showing five to two" loading="lazy" width="1200" height="900"><figcaption>Court 1, five to two</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="membership" aria-labelledby="mbh">
+ <div class="wrap">
+  <p class="eyebrow rv">Join the Hub</p>
+  <h2 class="disp rv" id="mbh" style="--d:60ms">Pick your<br>paddle.</h2>
+  <div class="mgrid">
+   <div class="pstage rv" id="pstage" aria-hidden="true">
+    <svg class="fallback" viewBox="0 0 200 400" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+     <rect id="fbGrip" x="84" y="262" width="32" height="128" rx="10" fill="#e9e7df"/><rect x="80" y="380" width="40" height="14" rx="6" id="fbCap" fill="#0b0e12"/>
+     <path id="fbFace" d="M38 20h124a36 36 0 0 1 36 36v170a30 30 0 0 1-30 30H32a30 30 0 0 1-30-30V56a36 36 0 0 1 36-36z" fill="#14181d" stroke="#0b0e12" stroke-width="8"/>
+     <path id="fbStripe" d="M2 210 L170 20 L198 20 L198 40 L30 256 L2 256z" fill="#dcf23c" opacity=".95"/><path d="M38 20h124a36 36 0 0 1 36 36v170a30 30 0 0 1-30 30H32a30 30 0 0 1-30-30V56a36 36 0 0 1 36-36z" fill="url(#fg)"/></svg>
+    <span class="hint">Drag to spin</span>
+   </div>
+   <div class="rv" style="--d:100ms">
+    <div class="tiers" role="radiogroup" aria-label="Membership level" id="tiers"></div>
+    <ul class="incl" id="incl" aria-live="polite"></ul>
+    <p class="demo-note">Demo prices, billed monthly. Signing up here is a demo: nothing is charged and nothing is sent.</p>
+    <div class="mjoin"><button class="btn" type="button" id="joinTier">Join as Regular Player</button><a class="btn ghost" href="#contact">Ask a question</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="contact" aria-labelledby="cth">
+ <div class="wrap">
+  <p class="eyebrow rv">Get in touch</p>
+  <h2 class="disp rv" id="cth" style="--d:60ms">Come say<br>hello.</h2>
+  <div class="cgrid">
+   <div class="cinfo rv">
+    <dl>
+     <div><dt>Address</dt><dd id="cAddr">123 Pickleball Ave, Your City, ST 00000</dd></div>
+     <div><dt>Phone</dt><dd><a href="tel:+15551234567">(555) 123-4567</a></dd></div>
+     <div><dt>Email</dt><dd><a href="mailto:hello@pickleballhub.com">hello@pickleballhub.com</a></dd></div>
+     <div><dt>Hours</dt><dd>Monday to Sunday, 6:00 AM to 11:00 PM<br><span class="open" id="openNow"><i></i><span>Open every day</span></span></dd></div>
+    </dl>
+   </div>
+   <form class="f rv" id="cform" novalidate style="--d:100ms">
+    <div class="two"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+    <label>I'm interested in<select name="topic"><option>Membership</option><option>Court Booking</option><option>Clinics &amp; Programs</option><option>Tournaments</option><option>General Inquiry</option></select></label>
+    <label>Message<textarea name="msg" required></textarea></label>
+    <p class="err" id="cerr" aria-live="polite"></p>
+    <button class="btn" type="submit">Send Message</button>
+    <p class="demo-note" style="margin:0">Demo form: your message stays in this browser and is not sent anywhere.</p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p class="big disp">More than a court.<br><span>A community.</span></p>
+ <div class="restball" aria-hidden="true"><i id="restball"></i></div>
+ <div class="fbar">
+  <a class="logo" href="#top" data-go="0"><i aria-hidden="true"></i>Pickleball Hub</a>
+  <span>A portfolio demo by Cram's Creative. Pickleball Hub is not a real club: nothing is booked, charged or sent.</span>
+  <span><button class="switch" type="button" role="switch" aria-checked="true" id="motionSw"><i></i>Motion</button> &nbsp; <button class="switch" type="button" role="switch" aria-checked="false" id="soundSw"><i></i>Ball sounds</button></span>
+ </div>
 </footer>
 
-    <script src="script.js"></script>
+<dialog class="sheet" id="sheet" aria-labelledby="shTitle" data-lenis-prevent>
+ <div class="in" id="shIn"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="ph-data">{"content":{"club":"Pickleball Hub","hours":{"open":6,"close":23,"label":"Monday to Sunday, 6:00 AM to 11:00 PM"},"contact":{"address":"123 Pickleball Ave, Your City, ST 00000","phone":"(555) 123-4567","email":"hello@pickleballhub.com"},"interests":["Membership","Court Booking","Clinics & Programs","Tournaments","General Inquiry"],"stats":[{"n":500,"suffix":"+","label":"Active members"},{"n":25,"suffix":"+","label":"Events monthly"},{"n":8,"suffix":"","label":"Premium courts"},{"n":1000,"suffix":"+","label":"Matches played"}],"sessions":[{"id":"morning","title":"Morning Open Play","type":"social","days":[0,1,2,3,4,5,6],"start":"06:00","end":"09:00","level":"All levels","court":"Courts 1 to 4","cap":32,"desc":"Drop in before work. Paddles stack by the net and everyone rotates in."},{"id":"social","title":"Social Play Open Gym","type":"social","days":[1,3,5],"start":"18:00","end":"21:00","level":"All levels","court":"All 8 courts","cap":48,"desc":"Open play with music on and the lounge open. Come alone or bring a partner."},{"id":"beginner","title":"Beginner Clinic","type":"clinic","days":[6],"start":"10:00","end":"12:00","level":"New players","court":"Courts 5 and 6","cap":16,"desc":"Grip, serve, the kitchen rule and scoring. Loaner paddles and balls provided."},{"id":"drills","title":"Intermediate Drills Clinic","type":"clinic","days":[4],"start":"18:30","end":"20:00","level":"3.0 to 3.5","court":"Courts 7 and 8","cap":12,"desc":"Third-shot drops, resets and dinking patterns with a coach on every court."},{"id":"family","title":"Kids and Family Clinic","type":"clinic","days":[0],"start":"10:00","end":"11:30","level":"Ages 8 and up","court":"Courts 1 and 2","cap":16,"desc":"Games and short drills for kids with a grown-up partner."},{"id":"dupr","title":"DUPR League Night","type":"league","days":[2],"start":"19:00","end":"22:00","level":"Rated players","court":"All 8 courts","cap":32,"desc":"Rated doubles matches that count toward your DUPR rating."},{"id":"shootout","title":"Hub Monthly Shootout","type":"tournament","nth":[2,6],"start":"09:00","end":"17:00","level":"All levels, by bracket","court":"All 8 courts","cap":64,"desc":"Doubles brackets by level, with medals and a final on Court 1 under the scoreboard."},{"id":"ladder","title":"Doubles Ladder Finals","type":"tournament","last":0,"start":"13:00","end":"18:00","level":"Ladder players","court":"Courts 1 to 4","cap":32,"desc":"The month's top ladder teams play off for the top rung."}],"tiers":[{"id":"new","name":"New Player","tag":"Start your journey","price":45,"paddle":"new","items":["Beginner Clinic every month","4 court bookings a month","Morning open play","Loaner paddles"]},{"id":"regular","name":"Regular Player","tag":"Find your routine","price":79,"paddle":"regular","featured":true,"items":["Unlimited open play","8 court bookings a month","One clinic a month","10% off in the pro shop"]},{"id":"competitor","name":"Competitor","tag":"Take it to the next level","price":129,"paddle":"competitor","items":["Unlimited court bookings","DUPR League Night and tournament entry","A coaching session every month","Book 7 days ahead, 15% off in the pro shop"]}],"currency":"USD","locale":"en-US"},"meta_d":{"w":1280,"h":720,"ball":[[0.4621,0.4313,1.37],[0.4621,0.4225,1.37],[0.4621,0.417,1.37],[0.4621,0.4169,1.37],[0.4621,0.4223,1.37],[0.4621,0.431,1.37],[0.4621,0.4397,1.38],[0.4618,0.4451,1.37],[0.4643,0.4495,1.37],[0.4755,0.463,1.35],[0.4992,0.4645,1.43],[0.501,0.4909,1.62],[0.5,0.5,1.76],[0.4998,0.5015,1.78],[0.4997,0.5057,1.74],[0.5001,0.5124,1.68],[0.501,0.5209,1.61],[0.5023,0.5299,1.54],[0.5035,0.5376,1.49],[0.5044,0.5421,1.46],[0.5046,0.5423,1.45],[0.5043,0.5386,1.44],[0.5039,0.5336,1.44],[0.5034,0.5286,1.43],[0.503,0.5235,1.43],[0.5026,0.5184,1.43],[0.5021,0.5132,1.42],[0.5017,0.5079,1.42],[0.5012,0.5027,1.42],[0.5008,0.4973,1.42],[0.5003,0.492,1.42],[0.4999,0.4866,1.42],[0.4995,0.4812,1.42],[0.499,0.4758,1.42],[0.4986,0.4704,1.42],[0.4982,0.4651,1.42],[0.4977,0.4597,1.42],[0.4973,0.4544,1.42],[0.4969,0.4492,1.43],[0.4965,0.444,1.43],[0.4961,0.4388,1.43],[0.4956,0.4337,1.44],[0.4953,0.4305,1.44],[0.495,0.4357,1.45],[0.4949,0.4552,1.45],[0.4955,0.4969,1.48],[0.4972,0.548,1.57],[0.4978,0.5582,1.6],[0.4975,0.5501,1.58],[0.4974,0.5453,1.57],[0.4974,0.5403,1.56],[0.4973,0.5352,1.55],[0.4973,0.53,1.55],[0.4972,0.5246,1.54],[0.4971,0.5192,1.53],[0.4971,0.5136,1.53],[0.497,0.508,1.52],[0.497,0.5023,1.52],[0.4969,0.4965,1.52],[0.4969,0.4906,1.51],[0.4968,0.4848,1.51],[0.4968,0.4793,1.51],[0.4972,0.4779,1.51],[0.4987,0.4831,1.53],[0.5026,0.4944,1.57],[0.5117,0.5048,1.66],[0.518,0.5034,1.74],[0.5165,0.4998,1.68],[0.5155,0.4963,1.66],[0.5146,0.4927,1.64],[0.5136,0.4891,1.61],[0.5126,0.4855,1.59],[0.5115,0.4818,1.57],[0.5104,0.478,1.55],[0.5092,0.4742,1.53],[0.5079,0.4704,1.52],[0.5066,0.4666,1.5],[0.5052,0.4628,1.48],[0.5038,0.459,1.47],[0.5023,0.4552,1.46],[0.5008,0.4515,1.45],[0.4992,0.4477,1.44],[0.4976,0.4441,1.43],[0.4959,0.4405,1.42],[0.4943,0.437,1.41],[0.4926,0.4339,1.41],[0.4909,0.4337,1.4],[0.4898,0.4396,1.39],[0.4902,0.4591,1.39],[0.4949,0.5068,1.45],[0.4992,0.5375,1.49],[0.4983,0.5242,1.47],[0.4982,0.5165,1.45],[0.4981,0.5093,1.44],[0.4981,0.5017,1.42],[0.4984,0.4958,1.41],[0.5003,0.4953,1.41],[0.5061,0.507,1.41],[0.5186,0.5361,1.43],[0.5433,0.5944,1.39],[0.5405,0.5791,1.46],[0.5374,0.5629,1.44],[0.5353,0.549,1.42],[0.533,0.5344,1.41],[0.5306,0.5193,1.4],[0.5281,0.5037,1.39],[0.5255,0.4877,1.38],[0.5228,0.4715,1.38],[0.5194,0.4594,1.38],[0.514,0.4621,1.38],[0.5068,0.4835,1.39],[0.4996,0.52,1.43],[0.4975,0.5441,1.63],[0.4969,0.5374,1.5],[0.4968,0.5292,1.48],[0.4968,0.5217,1.47],[0.4967,0.5139,1.46],[0.4967,0.5064,1.46],[0.497,0.5025,1.45],[0.4979,0.5053,1.46],[0.4999,0.5152,1.49],[0.5041,0.5274,1.56],[0.5069,0.5278,1.62],[0.5064,0.5238,1.58],[0.5062,0.52,1.57],[0.506,0.5161,1.55],[0.5058,0.5121,1.53],[0.5056,0.508,1.52],[0.5054,0.5037,1.51],[0.5052,0.4993,1.49],[0.505,0.4947,1.48],[0.5048,0.4901,1.47],[0.5045,0.4853,1.46],[0.5043,0.4805,1.45],[0.504,0.4756,1.44],[0.5038,0.4706,1.43],[0.5035,0.4656,1.43],[0.5033,0.4605,1.42],[0.503,0.4555,1.41],[0.5027,0.4504,1.41],[0.5025,0.4454,1.41],[0.5022,0.4404,1.41],[0.5019,0.4355,1.4],[0.5016,0.4306,1.4],[0.5012,0.4276,1.4],[0.5005,0.4304,1.4],[0.4994,0.4436,1.4],[0.4983,0.4759,1.41],[0.4976,0.5322,1.41],[0.4978,0.5114,1.43],[0.4978,0.4995,1.48],[0.4979,0.493,1.6],[0.4979,0.4912,1.79],[0.498,0.4949,2.03],[0.4981,0.5023,2.32],[0.4983,0.5039,2.61],[0.4985,0.502,2.87],[0.4989,0.501,3.11],[0.4994,0.5003,3.31],[0.5,0.5,3.45],[0.5,0.5,3.49],[0.4998,0.5002,3.49],[0.4984,0.5016,3.51],[0.4945,0.5057,3.56],[0.4866,0.5139,3.66],[0.473,0.5284,3.83],[0.4522,0.5515,4.12],[0.4241,0.5853,4.59],[0.3907,0.6303,5.3],[0.3564,0.6834,6.35],[0.3259,0.7384,7.84],[0.3029,0.7879,9.88],[0.2893,0.8264,12.53],[0.2861,0.8501,15.67],[0.2923,0.8567,18.43],[0.3032,0.8531,20.55],[0.3162,0.8444,22.08],[0.3294,0.8337,23.14],[0.3418,0.8225,23.84],[0.3526,0.8121,24.28],[0.3614,0.8031,24.55],[0.3681,0.7956,24.71],[0.3729,0.7899,24.8],[0.3758,0.7858,24.85],[0.3774,0.7833,24.86],[0.378,0.7823,24.87],[0.3781,0.7821,24.87],[0.3795,0.7813,24.9],[0.3841,0.7785,25],[0.395,0.7716,25.16],[0.4172,0.7569,25.31],[0.46,0.7299,25.23],[0.5402,0.689,24.49],[0.6922,0.6523,22.3],[0.9454,0.6949,18.27],[1.2469,0.8555,14.18],[1.5706,1.0927,11.01],[1.8749,1.3423,9],[2.1153,1.548,7.91],[2.2786,1.6872,7.39],[2.3813,1.769,7.2],[2.4516,1.8187,7.17],[2.533,1.8779,7.12],[2.7339,2.0519,6.7],[3.2479,2.5465,5.59],[4.5718,3.9842,3.74],[8.9101,9.7186,1.65],[201.5528,332.7728,0.05],[-8.8267,-21.7834,-0.9],[-3.7399,-12.3813,-1.64],[-2.4425,-9.6554,-2.13],[-2.0639,-8.7994,-2.35],[-2.0026,-8.6572,-2.39],[-1.9766,-8.5968,-2.41],[-1.7549,-8.0792,-2.56],[-1.226,-6.8349,-3.05],[-0.5185,-5.1441,-4.07],[0.1285,-3.5518,-5.85],[0.5629,-2.3662,-8.37],[0.7035,-1.7975,-10.25],[0.7256,-1.5286,-11.38],[0.7193,-1.4024,-11.98],[0.7135,-1.3544,-12.22],[0.7121,-1.3453,-12.26],[0.7119,-1.3442,-12.27],[0.7101,-1.3329,-12.33],[0.7038,-1.2989,-12.5],[0.687,-1.2289,-12.86],[0.6494,-1.1106,-13.48],[0.5805,-0.9353,-14.41],[0.4813,-0.7078,-15.56],[0.3786,-0.4624,-16.66],[0.3222,-0.3025,-17.29],[0.2978,-0.2156,-17.64],[0.2876,-0.1697,-17.84],[0.2835,-0.1464,-17.95],[0.282,-0.1355,-18.01],[0.2815,-0.1314,-18.04],[0.2814,-0.1307,-18.04],[0.2814,-0.1307,-18.04]],"pins":{"courts":[[1.0529,-0.1997,1],[1.0526,-0.1999,1],[1.0502,-0.2012,1],[1.0438,-0.2046,1],[1.0308,-0.2107,1],[1.0075,-0.2174,1],[0.9704,-0.2208,1],[0.9178,-0.214,1],[0.8507,-0.1874,1],[0.7732,-0.1319,1],[0.6927,-0.0456,1],[0.6171,0.0635,1],[0.5531,0.1802,1],[0.5063,0.2861,1],[0.4825,0.3562,1],[0.4736,0.398,1],[0.4729,0.4221,1],[0.4764,0.4354,1],[0.4817,0.4424,1],[0.4871,0.4458,1],[0.4919,0.4475,1],[0.4955,0.4483,1],[0.498,0.4488,1],[0.4993,0.4492,1],[0.4999,0.4495,1],[0.5,0.4496,1],[0.5001,0.4496,1],[0.5012,0.4494,1],[0.5052,0.4485,1],[0.5147,0.4454,1],[0.5349,0.437,1],[0.5757,0.4184,1],[0.6548,0.3867,1],[0.81,0.3547,1],[1.0755,0.3817,1],[1.3938,0.495,1],[1.7288,0.6538,1],[2.034,0.8081,1],[2.2688,0.9261,1],[2.4281,1.0008,1],[2.5315,1.0415,1],[2.606,1.0636,1],[2.6914,1.0908,1],[2.8847,1.18,1],[3.3432,1.4296,1],[4.3592,2.0552,1],[6.4194,3.6038,1],[9.265,6.8272,1],[12.4906,11.5071,1],[20.8867,22.0721,1],[48.0173,54.4584,1],[132.8385,154.8105,1],[200.6608,234.9741,1],[258.4953,303.3255,1],[-150.636,-180.1674,0],[-24.1173,-30.5942,0],[-7.5639,-10.9439,0],[-2.721,-5.1027,0],[-0.9525,-2.849,0],[-0.4514,-2.0976,0],[-0.3045,-1.8015,0],[-0.2617,-1.6756,0],[-0.2507,-1.6299,0],[-0.2489,-1.6214,0],[-0.2487,-1.6204,0],[-0.2468,-1.61,0],[-0.2425,-1.5789,0],[-0.2397,-1.5172,0],[-0.2502,-1.4167,0],[-0.2912,-1.2708,0],[-0.371,-1.0767,0],[-0.463,-0.8487,0],[-0.5052,-0.6799,0],[-0.5126,-0.5771,0],[-0.5086,-0.5181,0],[-0.5031,-0.4864,0],[-0.4994,-0.471,0],[-0.4977,-0.4651,0],[-0.4974,-0.464,0],[-0.4974,-0.464,0]],"climate":[[17.8101,-8.714,1],[17.7526,-8.6855,1],[17.3576,-8.4894,1],[16.349,-7.9891,1],[14.6252,-7.1348,1],[12.3278,-5.9966,1],[9.8322,-4.758,1],[7.5407,-3.6123,1],[5.6744,-2.6588,1],[4.2605,-1.9022,1],[3.2263,-1.3058,1],[2.4808,-0.8338,1],[1.9492,-0.4635,1],[1.5837,-0.1859,1],[1.3772,-0.0182,1],[1.2612,0.0809,1],[1.1938,0.1414,1],[1.1539,0.1791,1],[1.1297,0.2031,1],[1.1144,0.2187,1],[1.1038,0.2293,1],[1.0958,0.2366,1],[1.0892,0.2417,1],[1.0839,0.2452,1],[1.0801,0.2473,1],[1.0782,0.2482,1],[1.0782,0.2483,1],[1.0792,0.2488,1],[1.083,0.2501,1],[1.0939,0.2514,1],[1.1218,0.2499,1],[1.1879,0.2411,1],[1.3398,0.2238,1],[1.7221,0.2222,1],[2.811,0.3621,1],[6.724,1.0664,1],[-48.5275,-9.0033,0],[-7.2675,-1.4695,0],[-4.9347,-1.0488,0],[-4.3581,-0.9562,0],[-4.2843,-0.9597,0],[-4.4076,-1.0015,0],[-4.5111,-1.0408,0],[-4.2133,-1.0068,0],[-3.422,-0.8834,0],[-2.5241,-0.7524,0],[-1.8543,-0.711,0],[-1.4643,-0.8081,0],[-1.2732,-0.8995,0],[-1.1382,-0.9151,0],[-1.0535,-0.9004,0],[-1.0182,-0.8901,0],[-1.0118,-0.888,0],[-1.009,-0.887,0],[-0.9835,-0.8784,0],[-0.9066,-0.8517,0],[-0.7489,-0.7923,0],[-0.5061,-0.6816,0],[-0.2546,-0.5112,0],[-0.1548,-0.3757,0],[-0.1426,-0.2938,0],[-0.1533,-0.2504,0],[-0.1613,-0.2328,0],[-0.1631,-0.2294,0],[-0.1633,-0.229,0],[-0.1657,-0.2247,0],[-0.174,-0.2116,0],[-0.1957,-0.183,0],[-0.2461,-0.13,0],[-0.3502,-0.039,0],[-0.5394,0.1055,0],[-0.8258,0.3031,0],[-1.0662,0.4621,0],[-1.2102,0.56,0],[-1.2847,0.6143,0],[-1.3191,0.6419,0],[-1.3335,0.6544,0],[-1.3384,0.659,0],[-1.3393,0.6599,0],[-1.3393,0.6599,0]],"lounge":[[-7.9642,0.2823,1],[-7.9687,0.2841,1],[-8.0001,0.2967,1],[-8.0851,0.3324,1],[-8.2462,0.4077,1],[-8.4687,0.5477,1],[-8.6682,0.7833,1],[-8.6139,1.1279,1],[-7.935,1.5174,1],[-6.5044,1.795,1],[-4.7635,1.8594,1],[-3.2598,1.7647,1],[-2.1831,1.613,1],[-1.4807,1.4654,1],[-1.0941,1.3576,1],[-0.8687,1.2796,1],[-0.7241,1.2198,1],[-0.625,1.1723,1],[-0.5539,1.1342,1],[-0.5017,1.1036,1],[-0.4628,1.0796,1],[-0.434,1.0612,1],[-0.4133,1.0479,1],[-0.3993,1.0389,1],[-0.391,1.0337,1],[-0.3876,1.0316,1],[-0.3872,1.0313,1],[-0.3838,1.0288,1],[-0.3732,1.0203,1],[-0.3509,1.001,1],[-0.3125,0.9635,1],[-0.2524,0.8973,1],[-0.1625,0.7913,1],[-0.0288,0.643,1],[0.1354,0.5098,1],[0.2644,0.4587,1],[0.3473,0.4563,1],[0.3911,0.4688,1],[0.4104,0.4805,1],[0.4169,0.4875,1],[0.4174,0.4903,1],[0.4151,0.4905,1],[0.4131,0.4912,1],[0.4165,0.4994,1],[0.4247,0.5264,1],[0.4098,0.589,1],[0.2847,0.7148,1],[-0.0865,0.9645,1],[-0.5104,1.2623,1],[-0.8256,1.5007,1],[-1.0074,1.6406,1],[-1.0822,1.6979,1],[-1.0957,1.7082,1],[-1.1016,1.7127,1],[-1.1556,1.7536,1],[-1.3224,1.8774,1],[-1.7053,2.1462,1],[-2.5517,2.6848,1],[-4.8881,4.0705,1],[-12.7868,8.9501,1],[296.9187,-187.5578,0],[20.004,-11.9758,0],[14.3817,-8.4269,0],[13.6325,-7.9549,0],[13.5449,-7.8997,0],[12.7208,-7.3811,0],[10.6919,-6.1065,0],[7.9518,-4.3916,0],[5.4216,-2.8149,0],[3.5873,-1.6674,0],[2.4359,-0.9183,0],[1.7877,-0.4454,0],[1.5236,-0.2189,0],[1.4138,-0.112,0],[1.3637,-0.0593,0],[1.3404,-0.0336,0],[1.3301,-0.022,0],[1.3263,-0.0177,0],[1.3256,-0.0169,0],[1.3256,-0.0169,0]],"event":[[-0.6912,-0.3417,1],[-0.6917,-0.342,1],[-0.6946,-0.3438,1],[-0.7028,-0.3485,1],[-0.7189,-0.3569,1],[-0.7435,-0.3667,1],[-0.776,-0.3724,1],[-0.8134,-0.365,1],[-0.8447,-0.3306,1],[-0.8518,-0.2563,1],[-0.8175,-0.14,1],[-0.7377,0.0042,1],[-0.6243,0.152,1],[-0.4996,0.2785,1],[-0.3983,0.3565,1],[-0.3218,0.3994,1],[-0.2628,0.4216,1],[-0.2166,0.4319,1],[-0.18,0.4356,1],[-0.1509,0.4361,1],[-0.128,0.4354,1],[-0.1105,0.4345,1],[-0.0975,0.434,1],[-0.0886,0.4338,1],[-0.0833,0.4339,1],[-0.0811,0.4341,1],[-0.0808,0.434,1],[-0.0788,0.4332,1],[-0.0722,0.4303,1],[-0.0577,0.4226,1],[-0.0308,0.4045,1],[0.0157,0.3674,1],[0.093,0.3015,1],[0.2206,0.206,1],[0.3924,0.1283,1],[0.5388,0.1133,1],[0.6417,0.1293,1],[0.7048,0.1457,1],[0.7411,0.1531,1],[0.7622,0.1518,1],[0.7755,0.1442,1],[0.7855,0.1329,1],[0.7967,0.1214,1],[0.8194,0.1164,1],[0.8609,0.126,1],[0.9089,0.1551,1],[0.9069,0.1994,1],[0.7721,0.2566,1],[0.6167,0.3196,1],[0.5216,0.3737,1],[0.4764,0.4068,1],[0.4602,0.4205,1],[0.4574,0.423,1],[0.4563,0.4241,1],[0.4455,0.4339,1],[0.4142,0.4638,1],[0.3507,0.5282,1],[0.233,0.646,1],[0.0075,0.8308,1],[-0.2585,1.0022,1],[-0.4923,1.1404,1],[-0.6542,1.236,1],[-0.7298,1.2812,1],[-0.7452,1.2905,1],[-0.7472,1.2917,1],[-0.7668,1.3035,1],[-0.8299,1.3417,1],[-0.9786,1.4327,1],[-1.311,1.64,1],[-2.1611,2.1779,1],[-5.9607,4.5582,1],[12.8724,-6.9386,0],[4.7665,-1.8829,0],[3.6496,-1.1524,0],[3.2671,-0.8937,0],[3.1063,-0.7832,0],[3.0375,-0.7356,0],[3.0125,-0.7184,0],[3.0079,-0.7152,0],[3.0078,-0.7151,0]],"shop":[[-0.1246,-0.4389,1],[-0.125,-0.4393,1],[-0.1272,-0.4422,1],[-0.1334,-0.4502,1],[-0.1456,-0.4652,1],[-0.1653,-0.4866,1],[-0.1933,-0.5113,1],[-0.2298,-0.5333,1],[-0.2703,-0.5406,1],[-0.3058,-0.5189,1],[-0.3249,-0.4582,1],[-0.3194,-0.3597,1],[-0.2887,-0.2367,1],[-0.2391,-0.1113,1],[-0.1882,-0.0197,1],[-0.1435,0.0401,1],[-0.1053,0.0783,1],[-0.073,0.1025,1],[-0.046,0.1181,1],[-0.0238,0.1285,1],[-0.0058,0.1359,1],[0.0081,0.1416,1],[0.0185,0.1461,1],[0.0257,0.1496,1],[0.03,0.152,1],[0.0318,0.1532,1],[0.032,0.1532,1],[0.0337,0.1529,1],[0.0391,0.1515,1],[0.0513,0.1471,1],[0.0748,0.1352,1],[0.117,0.1084,1],[0.1903,0.0585,1],[0.3158,-0.0139,1],[0.4904,-0.0666,1],[0.6426,-0.0652,1],[0.7517,-0.0413,1],[0.821,-0.0235,1],[0.8628,-0.0185,1],[0.8888,-0.0242,1],[0.9067,-0.0372,1],[0.9211,-0.0544,1],[0.9372,-0.0723,1],[0.9664,-0.0841,1],[1.0186,-0.0827,1],[1.0858,-0.0675,1],[1.12,-0.0523,1],[1.0474,-0.0527,1],[0.9503,-0.0471,1],[0.8947,-0.0295,1],[0.8712,-0.0139,1],[0.8637,-0.0067,1],[0.8625,-0.0054,1],[0.862,-0.0048,1],[0.8574,0.0007,1],[0.8456,0.0177,1],[0.8264,0.0562,1],[0.7976,0.1302,1],[0.7324,0.2416,1],[0.6354,0.3209,1],[0.548,0.3637,1],[0.4913,0.3855,1],[0.4663,0.3943,1],[0.4614,0.3961,1],[0.4608,0.3963,1],[0.4545,0.3984,1],[0.4349,0.405,1],[0.3914,0.4193,1],[0.3085,0.4469,1],[0.1627,0.4985,1],[-0.0811,0.5905,1],[-0.4698,0.7272,1],[-0.8702,0.8393,1],[-1.1836,0.9092,1],[-1.3938,0.9498,1],[-1.5161,0.9718,1],[-1.5773,0.9825,1],[-1.6009,0.9866,1],[-1.6055,0.9874,1],[-1.6055,0.9874,1]],"parking":[[0.5361,-0.4232,1],[0.5359,-0.4237,1],[0.5344,-0.427,1],[0.5303,-0.4359,1],[0.522,-0.4528,1],[0.5076,-0.4779,1],[0.4854,-0.5092,1],[0.4546,-0.5423,1],[0.4163,-0.5675,1],[0.3743,-0.5721,1],[0.3341,-0.5456,1],[0.3011,-0.485,1],[0.2787,-0.3967,1],[0.2687,-0.296,1],[0.2706,-0.2143,1],[0.2789,-0.1556,1],[0.29,-0.1143,1],[0.3018,-0.0853,1],[0.3132,-0.0645,1],[0.3233,-0.049,1],[0.3316,-0.037,1],[0.3381,-0.0275,1],[0.3428,-0.02,1],[0.3459,-0.0143,1],[0.3476,-0.0105,1],[0.3482,-0.0088,1],[0.3484,-0.0087,1],[0.3495,-0.0087,1],[0.3535,-0.0089,1],[0.3627,-0.0106,1],[0.3817,-0.0167,1],[0.4184,-0.0326,1],[0.4868,-0.0633,1],[0.6137,-0.1048,1],[0.8068,-0.1195,1],[0.995,-0.0886,1],[1.1473,-0.0441,1],[1.2567,-0.0135,1],[1.3306,-0.0011,1],[1.381,-0.0028,1],[1.4186,-0.0139,1],[1.4507,-0.0301,1],[1.4862,-0.0468,1],[1.546,-0.0544,1],[1.6527,-0.043,1],[1.809,-0.0103,1],[1.9538,0.0267,1],[1.956,0.0386,1],[1.8914,0.0444,1],[1.862,0.0629,1],[1.8566,0.0809,1],[1.8579,0.0896,1],[1.8584,0.0912,1],[1.8586,0.0919,1],[1.861,0.0987,1],[1.8724,0.121,1],[1.9115,0.1755,1],[2.0083,0.2881,1],[2.1366,0.457,1],[2.1222,0.5403,1],[2.0215,0.5496,1],[1.9374,0.5417,1],[1.8982,0.5364,1],[1.8903,0.5353,1],[1.8894,0.5352,1],[1.8794,0.5337,1],[1.8475,0.5288,1],[1.7764,0.5173,1],[1.6449,0.4971,1],[1.442,0.4751,1],[1.1877,0.4727,1],[0.9354,0.5037,1],[0.7819,0.5358,1],[0.7016,0.5542,1],[0.6606,0.5637,1],[0.6406,0.5684,1],[0.6317,0.5706,1],[0.6284,0.5714,1],[0.6278,0.5715,1],[0.6278,0.5715,1]]}},"meta_p":{"w":540,"h":960,"ball":[[0.4423,0.4669,1.37],[0.4423,0.4626,1.37],[0.4422,0.46,1.37],[0.4422,0.46,1.37],[0.4422,0.4625,1.37],[0.4423,0.4667,1.37],[0.4422,0.4709,1.38],[0.4418,0.4735,1.37],[0.4456,0.4757,1.37],[0.4627,0.4821,1.35],[0.4988,0.4829,1.43],[0.5015,0.4956,1.62],[0.5,0.5,1.76],[0.4997,0.5007,1.78],[0.4996,0.5027,1.74],[0.5002,0.506,1.68],[0.5016,0.5101,1.61],[0.5035,0.5144,1.54],[0.5054,0.5181,1.49],[0.5067,0.5203,1.46],[0.507,0.5204,1.45],[0.5065,0.5186,1.44],[0.5059,0.5162,1.44],[0.5052,0.5138,1.43],[0.5046,0.5114,1.43],[0.5039,0.5089,1.43],[0.5032,0.5064,1.42],[0.5026,0.5038,1.42],[0.5019,0.5013,1.42],[0.5012,0.4987,1.42],[0.5005,0.4961,1.42],[0.4999,0.4935,1.42],[0.4992,0.4909,1.42],[0.4985,0.4883,1.42],[0.4979,0.4857,1.42],[0.4972,0.4832,1.42],[0.4965,0.4806,1.42],[0.4959,0.478,1.42],[0.4953,0.4755,1.43],[0.4946,0.473,1.43],[0.494,0.4705,1.43],[0.4934,0.468,1.44],[0.4928,0.4665,1.44],[0.4923,0.469,1.45],[0.4923,0.4784,1.45],[0.4932,0.4985,1.48],[0.4957,0.5232,1.57],[0.4966,0.5281,1.6],[0.4962,0.5242,1.58],[0.4961,0.5218,1.57],[0.496,0.5194,1.56],[0.4959,0.517,1.55],[0.4958,0.5145,1.55],[0.4957,0.5119,1.54],[0.4956,0.5093,1.53],[0.4956,0.5066,1.53],[0.4955,0.5039,1.52],[0.4954,0.5011,1.52],[0.4953,0.4983,1.52],[0.4952,0.4955,1.51],[0.4951,0.4927,1.51],[0.4951,0.49,1.51],[0.4958,0.4893,1.51],[0.4981,0.4918,1.53],[0.504,0.4973,1.57],[0.5178,0.5023,1.66],[0.5275,0.5016,1.74],[0.5251,0.4999,1.68],[0.5236,0.4982,1.66],[0.5222,0.4965,1.64],[0.5207,0.4948,1.61],[0.5192,0.493,1.59],[0.5175,0.4912,1.57],[0.5158,0.4894,1.55],[0.514,0.4876,1.53],[0.512,0.4858,1.52],[0.51,0.4839,1.5],[0.5079,0.4821,1.48],[0.5057,0.4802,1.47],[0.5035,0.4784,1.46],[0.5012,0.4766,1.45],[0.4988,0.4748,1.44],[0.4963,0.473,1.43],[0.4938,0.4713,1.42],[0.4913,0.4696,1.41],[0.4887,0.4681,1.41],[0.4862,0.468,1.4],[0.4844,0.4709,1.39],[0.4851,0.4803,1.39],[0.4922,0.5033,1.45],[0.4988,0.5181,1.49],[0.4974,0.5117,1.47],[0.4972,0.508,1.45],[0.4971,0.5045,1.44],[0.497,0.5008,1.42],[0.4976,0.498,1.41],[0.5005,0.4977,1.41],[0.5094,0.5034,1.41],[0.5283,0.5174,1.43],[0.566,0.5455,1.39],[0.5617,0.5381,1.46],[0.557,0.5303,1.44],[0.5537,0.5236,1.42],[0.5502,0.5166,1.41],[0.5466,0.5093,1.4],[0.5427,0.5018,1.39],[0.5388,0.4941,1.38],[0.5347,0.4862,1.38],[0.5296,0.4804,1.38],[0.5213,0.4817,1.38],[0.5103,0.492,1.39],[0.4993,0.5096,1.43],[0.4962,0.5212,1.63],[0.4953,0.518,1.5],[0.4951,0.5141,1.48],[0.4951,0.5104,1.47],[0.495,0.5067,1.46],[0.495,0.5031,1.46],[0.4954,0.5012,1.45],[0.4968,0.5026,1.46],[0.4999,0.5074,1.49],[0.5063,0.5132,1.56],[0.5106,0.5134,1.62],[0.5097,0.5115,1.58],[0.5094,0.5096,1.57],[0.5091,0.5078,1.55],[0.5088,0.5058,1.53],[0.5085,0.5038,1.52],[0.5082,0.5018,1.51],[0.5079,0.4996,1.49],[0.5076,0.4975,1.48],[0.5072,0.4952,1.47],[0.5069,0.4929,1.46],[0.5065,0.4906,1.45],[0.5062,0.4882,1.44],[0.5058,0.4858,1.43],[0.5054,0.4834,1.43],[0.505,0.481,1.42],[0.5046,0.4785,1.41],[0.5042,0.4761,1.41],[0.5038,0.4737,1.41],[0.5033,0.4713,1.41],[0.5029,0.4689,1.4],[0.5025,0.4666,1.4],[0.5019,0.4651,1.4],[0.5007,0.4664,1.4],[0.4991,0.4728,1.4],[0.4974,0.4884,1.41],[0.4964,0.5155,1.41],[0.4966,0.5055,1.43],[0.4966,0.4998,1.48],[0.4967,0.4966,1.6],[0.4969,0.4958,1.79],[0.497,0.4975,2.03],[0.4971,0.5011,2.32],[0.4974,0.5019,2.61],[0.4978,0.501,2.87],[0.4983,0.5005,3.11],[0.499,0.5002,3.31],[0.5,0.5,3.45],[0.5001,0.5,3.49],[0.4997,0.5001,3.49],[0.4976,0.5008,3.51],[0.4916,0.5027,3.56],[0.4796,0.5067,3.66],[0.4588,0.5137,3.83],[0.4272,0.5248,4.12],[0.3844,0.5411,4.59],[0.3337,0.5628,5.3],[0.2815,0.5883,6.35],[0.2352,0.6147,7.84],[0.2005,0.6385,9.88],[0.18,0.6568,12.53],[0.1754,0.6681,15.67],[0.185,0.6711,18.43],[0.2019,0.6693,20.55],[0.2218,0.665,22.08],[0.2421,0.6596,23.14],[0.261,0.6542,23.84],[0.2775,0.6491,24.28],[0.291,0.6446,24.55],[0.3013,0.6409,24.71],[0.3085,0.6381,24.8],[0.3131,0.6361,24.85],[0.3156,0.6349,24.86],[0.3165,0.6343,24.87],[0.3167,0.6343,24.87],[0.3187,0.6339,24.9],[0.3257,0.6326,25],[0.342,0.6293,25.16],[0.3754,0.6223,25.31],[0.4398,0.6094,25.23],[0.5605,0.5899,24.49],[0.7892,0.5725,22.3],[1.17,0.5928,18.27],[1.6236,0.6692,14.18],[2.1106,0.7821,11.01],[2.5694,0.9011,9],[2.9334,0.9996,7.91],[3.1828,1.0666,7.39],[3.3416,1.1065,7.2],[3.4521,1.1312,7.17],[3.5799,1.1605,7.12],[3.8888,1.2449,6.7],[4.6739,1.4835,5.59],[6.6915,2.1763,3.74],[13.2995,4.9392,1.65],[306.692,160.6119,0.05],[-13.71,-10.2422,-0.9],[-5.9608,-5.7106,-1.64],[-3.9838,-4.3964,-2.13],[-3.4068,-3.9836,-2.35],[-3.3134,-3.9151,-2.39],[-3.2739,-3.8859,-2.41],[-2.9361,-3.6364,-2.56],[-2.1302,-3.0365,-3.05],[-1.052,-2.2213,-4.07],[-0.066,-1.4535,-5.85],[0.5959,-0.8819,-8.37],[0.8101,-0.6077,-10.25],[0.8437,-0.4781,-11.38],[0.8342,-0.4172,-11.98],[0.8253,-0.3941,-12.22],[0.8232,-0.3897,-12.26],[0.823,-0.3891,-12.27],[0.8202,-0.3837,-12.33],[0.8105,-0.3673,-12.5],[0.7849,-0.3336,-12.86],[0.7277,-0.2765,-13.48],[0.6226,-0.192,-14.41],[0.4715,-0.0823,-15.56],[0.3151,0.036,-16.66],[0.2291,0.1131,-17.29],[0.1919,0.155,-17.64],[0.1764,0.1771,-17.84],[0.1701,0.1884,-17.95],[0.1678,0.1936,-18.01],[0.167,0.1956,-18.04],[0.1669,0.1959,-18.04],[0.1669,0.1959,-18.04]],"pins":{"courts":[[1.3425,0.1627,1],[1.342,0.1626,1],[1.3385,0.1619,1],[1.3287,0.1603,1],[1.3089,0.1573,1],[1.2733,0.1541,1],[1.2166,0.1526,1],[1.1363,0.1559,1],[1.0338,0.1689,1],[0.9158,0.1958,1],[0.7931,0.2375,1],[0.678,0.2901,1],[0.5807,0.3463,1],[0.5095,0.3973,1],[0.4734,0.431,1],[0.4599,0.4511,1],[0.4589,0.4627,1],[0.4643,0.4691,1],[0.4723,0.4725,1],[0.4806,0.4741,1],[0.4878,0.4749,1],[0.4933,0.4753,1],[0.4969,0.4756,1],[0.499,0.4758,1],[0.4998,0.4759,1],[0.5,0.476,1],[0.5001,0.476,1],[0.5019,0.4759,1],[0.5078,0.4755,1],[0.522,0.474,1],[0.5526,0.47,1],[0.6138,0.4612,1],[0.7329,0.4461,1],[0.9664,0.4308,1],[1.3657,0.4437,1],[1.8445,0.4976,1],[2.3486,0.5732,1],[2.8088,0.6467,1],[3.1648,0.7031,1],[3.4083,0.739,1],[3.5685,0.7588,1],[3.6858,0.7698,1],[3.8198,0.7832,1],[4.1176,0.8264,1],[4.8186,0.9467,1],[6.3682,1.2482,1],[9.5088,1.9946,1],[13.8486,3.5489,1],[18.7688,5.8062,1],[31.5654,10.9008,1],[72.9073,26.5157,1],[202.1587,74.8997,1],[305.507,113.55,1],[393.6357,146.5051,1],[-229.8024,-86.6075,0],[-37.0121,-14.4918,0],[-11.7879,-5.0176,0],[-4.4082,-2.2013,0],[-1.7134,-1.1147,0],[-0.9498,-0.7524,0],[-0.7258,-0.6097,0],[-0.6607,-0.5489,0],[-0.6439,-0.5269,0],[-0.6413,-0.5228,0],[-0.6409,-0.5223,0],[-0.638,-0.5173,0],[-0.6314,-0.5023,0],[-0.6271,-0.4726,0],[-0.6432,-0.4241,0],[-0.7056,-0.3538,0],[-0.8272,-0.2602,0],[-0.9675,-0.1503,0],[-1.0317,-0.0689,0],[-1.043,-0.0193,0],[-1.0369,0.0091,0],[-1.0286,0.0244,0],[-1.0228,0.0318,0],[-1.0203,0.0347,0],[-1.0198,0.0352,0],[-1.0198,0.0352,0]],"climate":[[26.8773,-3.9425,1],[26.7897,-3.9287,1],[26.1877,-3.8342,1],[24.6509,-3.593,1],[22.024,-3.1811,1],[18.5222,-2.6321,1],[14.717,-2.0345,1],[11.223,-1.4816,1],[8.3775,-1.0216,1],[6.2223,-0.6566,1],[4.6462,-0.369,1],[3.5105,-0.1414,1],[2.701,0.037,1],[2.1445,0.1706,1],[1.83,0.2514,1],[1.6532,0.2991,1],[1.5502,0.3283,1],[1.4888,0.3465,1],[1.4514,0.3581,1],[1.4274,0.3657,1],[1.4107,0.3708,1],[1.3978,0.3744,1],[1.3873,0.3769,1],[1.3788,0.3786,1],[1.3728,0.3797,1],[1.3698,0.3802,1],[1.3697,0.3802,1],[1.3713,0.3805,1],[1.377,0.3811,1],[1.3934,0.3817,1],[1.4354,0.381,1],[1.5347,0.3768,1],[1.7633,0.3685,1],[2.3383,0.3678,1],[3.9764,0.4344,1],[9.8625,0.7696,1],[-73.255,-4.0235,0],[-11.191,-0.4379,0],[-7.6874,-0.2383,0],[-6.8278,-0.195,0],[-6.7266,-0.1976,0],[-6.9238,-0.2187,0],[-7.0913,-0.2386,0],[-6.6501,-0.2233,0],[-5.4572,-0.1649,0],[-4.0984,-0.1025,0],[-3.0831,-0.0831,0],[-2.4915,-0.1304,0],[-2.2016,-0.1747,0],[-1.9962,-0.1823,0],[-1.8673,-0.1752,0],[-1.8135,-0.1702,0],[-1.8037,-0.1692,0],[-1.7995,-0.1687,0],[-1.7606,-0.1646,0],[-1.6434,-0.1517,0],[-1.4031,-0.1231,0],[-1.0332,-0.0697,0],[-0.6499,0.0125,0],[-0.4978,0.0778,0],[-0.4793,0.1173,0],[-0.4956,0.1382,0],[-0.5077,0.1467,0],[-0.5104,0.1483,0],[-0.5108,0.1485,0],[-0.5144,0.1506,0],[-0.527,0.1569,0],[-0.5602,0.1707,0],[-0.637,0.1963,0],[-0.7955,0.2401,0],[-1.0839,0.3098,0],[-1.5203,0.4051,0],[-1.8865,0.4817,0],[-2.1059,0.5289,0],[-2.2195,0.5551,0],[-2.272,0.5684,0],[-2.2938,0.5744,0],[-2.3014,0.5767,0],[-2.3027,0.5771,0],[-2.3027,0.5771,0]],"lounge":[[-12.3978,0.395,1],[-12.4046,0.3959,1],[-12.4526,0.402,1],[-12.5821,0.4192,1],[-12.8275,0.4555,1],[-13.1657,0.523,1],[-13.4672,0.6366,1],[-13.3804,0.8026,1],[-12.3415,0.9901,1],[-10.1585,1.1235,1],[-7.5048,1.1541,1],[-5.2144,1.1082,1],[-3.575,1.0348,1],[-2.5058,0.9635,1],[-1.9171,0.9115,1],[-1.5736,0.8737,1],[-1.3528,0.8447,1],[-1.2011,0.8217,1],[-1.0923,0.8031,1],[-1.0119,0.7883,1],[-0.952,0.7766,1],[-0.9075,0.7676,1],[-0.8754,0.7611,1],[-0.8535,0.7567,1],[-0.8405,0.7541,1],[-0.8352,0.753,1],[-0.8345,0.7529,1],[-0.8295,0.7517,1],[-0.8135,0.7477,1],[-0.78,0.7385,1],[-0.7221,0.7206,1],[-0.6318,0.6891,1],[-0.4966,0.6386,1],[-0.2955,0.5681,1],[-0.0484,0.5047,1],[0.1456,0.4803,1],[0.2703,0.4792,1],[0.3361,0.4851,1],[0.365,0.4907,1],[0.3747,0.494,1],[0.3752,0.4954,1],[0.3716,0.4954,1],[0.3683,0.4958,1],[0.3734,0.4997,1],[0.3856,0.5127,1],[0.3629,0.5428,1],[0.1723,0.6034,1],[-0.3932,0.7238,1],[-1.0394,0.8675,1],[-1.52,0.9825,1],[-1.797,1.0499,1],[-1.911,1.0776,1],[-1.9316,1.0825,1],[-1.9405,1.0847,1],[-2.0228,1.1044,1],[-2.2769,1.1641,1],[-2.8604,1.2937,1],[-4.1502,1.5534,1],[-7.7105,2.2215,1],[-19.7466,4.5741,1],[452.1857,-90.1707,0],[30.2204,-5.5151,0],[21.653,-3.804,0],[20.5114,-3.5765,0],[20.3779,-3.5499,0],[19.1222,-3.2998,0],[16.0305,-2.6853,0],[11.8552,-1.8584,0],[7.9996,-1.0983,0],[5.2045,-0.545,0],[3.45,-0.1838,0],[2.4621,0.0442,0],[2.0598,0.1534,0],[1.8924,0.2049,0],[1.8161,0.2303,0],[1.7806,0.2427,0],[1.7649,0.2483,0],[1.7592,0.2504,0],[1.7581,0.2508,0],[1.7581,0.2508,0]],"event":[[-1.3152,0.0942,1],[-1.3159,0.094,1],[-1.3204,0.0932,1],[-1.3328,0.0909,1],[-1.3574,0.0868,1],[-1.3948,0.0822,1],[-1.444,0.0795,1],[-1.5003,0.0831,1],[-1.5472,0.0999,1],[-1.5571,0.1359,1],[-1.5037,0.192,1],[-1.381,0.2616,1],[-1.2076,0.3328,1],[-1.0169,0.3936,1],[-0.8621,0.4312,1],[-0.745,0.4518,1],[-0.6546,0.4625,1],[-0.5837,0.4674,1],[-0.5273,0.4692,1],[-0.4824,0.4695,1],[-0.4471,0.4692,1],[-0.4199,0.4688,1],[-0.3998,0.4685,1],[-0.3859,0.4685,1],[-0.3775,0.4685,1],[-0.3741,0.4686,1],[-0.3737,0.4686,1],[-0.3706,0.4682,1],[-0.3607,0.4668,1],[-0.3389,0.4631,1],[-0.2984,0.4545,1],[-0.2285,0.4369,1],[-0.1123,0.4055,1],[0.0796,0.3601,1],[0.3382,0.3231,1],[0.5584,0.316,1],[0.7131,0.3235,1],[0.8083,0.3313,1],[0.8633,0.3347,1],[0.8955,0.3338,1],[0.9162,0.3299,1],[0.9318,0.3243,1],[0.9495,0.3185,1],[0.9845,0.3159,1],[1.0482,0.3203,1],[1.1217,0.334,1],[1.1192,0.3552,1],[0.9144,0.3827,1],[0.6779,0.413,1],[0.5329,0.4391,1],[0.4641,0.4551,1],[0.4394,0.4617,1],[0.4352,0.4629,1],[0.4333,0.4634,1],[0.4169,0.4681,1],[0.3693,0.4825,1],[0.2725,0.5136,1],[0.0931,0.5704,1],[-0.2505,0.6595,1],[-0.6559,0.7421,1],[-1.0121,0.8087,1],[-1.2587,0.8549,1],[-1.374,0.8767,1],[-1.3975,0.8811,1],[-1.4004,0.8817,1],[-1.4303,0.8874,1],[-1.5265,0.9058,1],[-1.7531,0.9497,1],[-2.2596,1.0496,1],[-3.5551,1.309,1],[-9.3449,2.4566,1],[19.3532,-3.0865,0],[7.0013,-0.6489,0],[5.2993,-0.2967,0],[4.7165,-0.172,0],[4.4715,-0.1187,0],[4.3666,-0.0957,0],[4.3286,-0.0874,0],[4.3215,-0.0859,0],[4.3215,-0.0859,0]],"shop":[[-0.4518,0.0473,1],[-0.4523,0.0471,1],[-0.4557,0.0457,1],[-0.4651,0.0419,1],[-0.4838,0.0346,1],[-0.5137,0.0244,1],[-0.5563,0.0125,1],[-0.6114,0.0021,1],[-0.6727,-0.0012,1],[-0.7262,0.0094,1],[-0.7545,0.0389,1],[-0.7454,0.0866,1],[-0.6979,0.146,1],[-0.6216,0.2065,1],[-0.5435,0.2507,1],[-0.4748,0.2796,1],[-0.4161,0.298,1],[-0.3665,0.3098,1],[-0.3249,0.3174,1],[-0.2906,0.3226,1],[-0.2628,0.3263,1],[-0.2412,0.3291,1],[-0.225,0.3314,1],[-0.2138,0.3331,1],[-0.2071,0.3343,1],[-0.2043,0.3349,1],[-0.204,0.3349,1],[-0.2015,0.3348,1],[-0.1933,0.3341,1],[-0.175,0.332,1],[-0.1396,0.3264,1],[-0.0761,0.3136,1],[0.0341,0.2899,1],[0.223,0.2554,1],[0.4855,0.2303,1],[0.7144,0.231,1],[0.8787,0.2424,1],[0.9831,0.2507,1],[1.0466,0.2529,1],[1.0865,0.2498,1],[1.1143,0.2433,1],[1.137,0.2346,1],[1.1623,0.2257,1],[1.2076,0.2197,1],[1.2877,0.22,1],[1.3908,0.227,1],[1.4436,0.234,1],[1.3337,0.2336,1],[1.186,0.2363,1],[1.1015,0.2447,1],[1.0656,0.2522,1],[1.0542,0.2557,1],[1.0523,0.2563,1],[1.0515,0.2566,1],[1.0447,0.2592,1],[1.0266,0.2674,1],[0.9973,0.286,1],[0.9534,0.3217,1],[0.8542,0.3754,1],[0.7063,0.4136,1],[0.5731,0.4343,1],[0.4867,0.4448,1],[0.4487,0.4491,1],[0.4411,0.4499,1],[0.4402,0.45,1],[0.4307,0.451,1],[0.4007,0.4542,1],[0.3345,0.4611,1],[0.2082,0.4744,1],[-0.0139,0.4993,1],[-0.3854,0.5437,1],[-0.9777,0.6096,1],[-1.5879,0.6636,1],[-2.0655,0.6973,1],[-2.3858,0.7169,1],[-2.5722,0.7275,1],[-2.6654,0.7326,1],[-2.7014,0.7346,1],[-2.7083,0.735,1],[-2.7084,0.735,1]],"parking":[[0.5551,0.0549,1],[0.5548,0.0546,1],[0.5525,0.0531,1],[0.5462,0.0488,1],[0.5335,0.0406,1],[0.5115,0.0285,1],[0.4777,0.0135,1],[0.4308,-0.0023,1],[0.3726,-0.0142,1],[0.3087,-0.0162,1],[0.2477,-0.0031,1],[0.1977,0.0263,1],[0.1639,0.0691,1],[0.149,0.1178,1],[0.1522,0.1573,1],[0.1651,0.1858,1],[0.1821,0.2058,1],[0.2004,0.22,1],[0.2178,0.2302,1],[0.2332,0.2378,1],[0.2461,0.2438,1],[0.2561,0.2485,1],[0.2633,0.2522,1],[0.268,0.2551,1],[0.2707,0.257,1],[0.2717,0.2578,1],[0.2719,0.2579,1],[0.2736,0.2579,1],[0.2796,0.2578,1],[0.2934,0.257,1],[0.322,0.254,1],[0.3772,0.2465,1],[0.4802,0.2319,1],[0.671,0.2121,1],[0.9614,0.2051,1],[1.2446,0.2199,1],[1.4737,0.241,1],[1.639,0.2555,1],[1.7513,0.2612,1],[1.8289,0.26,1],[1.8875,0.2544,1],[1.9381,0.2463,1],[1.994,0.2379,1],[2.0868,0.2339,1],[2.2508,0.239,1],[2.4904,0.2545,1],[2.7126,0.2721,1],[2.7173,0.2777,1],[2.6199,0.2803,1],[2.5754,0.2893,1],[2.5672,0.2979,1],[2.5692,0.3021,1],[2.5699,0.3029,1],[2.5703,0.3033,1],[2.574,0.3065,1],[2.5913,0.3173,1],[2.6509,0.3435,1],[2.7983,0.3978,1],[2.9939,0.4793,1],[2.9719,0.5194,1],[2.8184,0.5239,1],[2.6903,0.5201,1],[2.6306,0.5176,1],[2.6186,0.517,1],[2.6171,0.5169,1],[2.6019,0.5162,1],[2.5534,0.5139,1],[2.445,0.5083,1],[2.2446,0.4986,1],[1.9355,0.488,1],[1.5479,0.4868,1],[1.1635,0.5018,1],[0.9295,0.5173,1],[0.8072,0.5262,1],[0.7447,0.5307,1],[0.7143,0.533,1],[0.7007,0.534,1],[0.6957,0.5344,1],[0.6948,0.5345,1],[0.6948,0.5345,1]]}}}</script>
+<script>/* Lenis (MIT), smooth wheel scrolling on PC */
+var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t,e){return(1-e)*r+e*t}function z(r,t,e,i){return W(r,t,1-Math.exp(-e*i))}function x(r,t){return(r%t+t)%t}var y=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(t){if(!this.isRunning)return;let e=!1;if(this.duration&&this.easing){this.currentTime+=t;let i=w(0,this.currentTime/this.duration,1);e=i>=1;let s=e?1:this.easing(i);this.value=this.from+(this.to-this.from)*s}else this.lerp?(this.value=z(this.value,this.to,this.lerp*60,t),Math.round(this.value)===this.to&&(this.value=this.to,e=!0)):(this.value=this.to,e=!0);e&&this.stop(),this.onUpdate?.(this.value,e)}stop(){this.isRunning=!1}fromTo(t,e,{lerp:i,duration:s,easing:o,onStart:l,onUpdate:h}){this.from=this.value=t,this.to=e,this.lerp=i,this.duration=s,this.easing=o,this.currentTime=0,this.isRunning=!0,l?.(),this.onUpdate=h}};function R(r,t){let e;return function(...i){let s=this;clearTimeout(e),e=setTimeout(()=>{e=void 0,r.apply(s,i)},t)}}var E=class{constructor(t,e,{autoResize:i=!0,debounce:s=250}={}){this.wrapper=t;this.content=e;i&&(this.debouncedResize=R(this.resize,s),this.wrapper instanceof Window?window.addEventListener("resize",this.debouncedResize,!1):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener("resize",this.debouncedResize,!1)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}};var f=class{events={};emit(t,...e){let i=this.events[t]||[];for(let s=0,o=i.length;s<o;s++)i[s]?.(...e)}on(t,e){return this.events[t]?.push(e)||(this.events[t]=[e]),()=>{this.events[t]=this.events[t]?.filter(i=>e!==i)}}off(t,e){this.events[t]=this.events[t]?.filter(i=>e!==i)}destroy(){this.events={}}};var _=100/6,u={passive:!1},T=class{constructor(t,e={wheelMultiplier:1,touchMultiplier:1}){this.element=t;this.options=e;window.addEventListener("resize",this.onWindowResize,!1),this.onWindowResize(),this.element.addEventListener("wheel",this.onWheel,u),this.element.addEventListener("touchstart",this.onTouchStart,u),this.element.addEventListener("touchmove",this.onTouchMove,u),this.element.addEventListener("touchend",this.onTouchEnd,u)}touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new f;on(t,e){return this.emitter.on(t,e)}destroy(){this.emitter.destroy(),window.removeEventListener("resize",this.onWindowResize,!1),this.element.removeEventListener("wheel",this.onWheel,u),this.element.removeEventListener("touchstart",this.onTouchStart,u),this.element.removeEventListener("touchmove",this.onTouchMove,u),this.element.removeEventListener("touchend",this.onTouchEnd,u)}onTouchStart=t=>{let{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:0,y:0},this.emitter.emit("scroll",{deltaX:0,deltaY:0,event:t})};onTouchMove=t=>{let{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t,s=-(e-this.touchStart.x)*this.options.touchMultiplier,o=-(i-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:s,y:o},this.emitter.emit("scroll",{deltaX:s,deltaY:o,event:t})};onTouchEnd=t=>{this.emitter.emit("scroll",{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:t})};onWheel=t=>{let{deltaX:e,deltaY:i,deltaMode:s}=t,o=s===1?_:s===2?this.window.width:1,l=s===1?_:s===2?this.window.height:1;e*=o,i*=l,e*=this.options.wheelMultiplier,i*=this.options.wheelMultiplier,this.emitter.emit("scroll",{deltaX:e,deltaY:i,event:t})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};var L=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;__rafID=null;isTouching;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new y;emitter=new f;dimensions;virtualScroll;constructor({wrapper:t=window,content:e=document.documentElement,eventsTarget:i=t,smoothWheel:s=!0,syncTouch:o=!1,syncTouchLerp:l=.075,touchInertiaMultiplier:h=35,duration:S,easing:d=H=>Math.min(1,1.001-Math.pow(2,-10*H)),lerp:c=.1,infinite:p=!1,orientation:b="vertical",gestureOrientation:n="vertical",touchMultiplier:a=1,wheelMultiplier:v=1,autoResize:g=!0,prevent:m,virtualScroll:N,overscroll:M=!0,autoRaf:O=!1,__experimental__naiveDimensions:D=!1}={}){window.lenisVersion=k,(!t||t===document.documentElement||t===document.body)&&(t=window),this.options={wrapper:t,content:e,eventsTarget:i,smoothWheel:s,syncTouch:o,syncTouchLerp:l,touchInertiaMultiplier:h,duration:S,easing:d,lerp:c,infinite:p,gestureOrientation:n,orientation:b,touchMultiplier:a,wheelMultiplier:v,autoResize:g,prevent:m,virtualScroll:N,overscroll:M,autoRaf:O,__experimental__naiveDimensions:D},this.dimensions=new E(t,e,{autoResize:g}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.addEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll=new T(i,{touchMultiplier:a,wheelMultiplier:v}),this.virtualScroll.on("scroll",this.onVirtualScroll),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this.options.wrapper.removeEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.removeEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this.__rafID&&cancelAnimationFrame(this.__rafID)}on(t,e){return this.emitter.on(t,e)}off(t,e){return this.emitter.off(t,e)}setScroll(t){this.isHorizontal?this.rootElement.scrollLeft=t:this.rootElement.scrollTop=t}onPointerDown=t=>{t.button===1&&this.reset()};onVirtualScroll=t=>{if(typeof this.options.virtualScroll=="function"&&this.options.virtualScroll(t)===!1)return;let{deltaX:e,deltaY:i,event:s}=t;if(this.emitter.emit("virtual-scroll",{deltaX:e,deltaY:i,event:s}),s.ctrlKey||s.lenisStopPropagation)return;let o=s.type.includes("touch"),l=s.type.includes("wheel");this.isTouching=s.type==="touchstart"||s.type==="touchmove";let h=e===0&&i===0;if(this.options.syncTouch&&o&&s.type==="touchstart"&&h&&!this.isStopped&&!this.isLocked){this.reset();return}let d=this.options.gestureOrientation==="vertical"&&i===0||this.options.gestureOrientation==="horizontal"&&e===0;if(h||d)return;let c=s.composedPath();c=c.slice(0,c.indexOf(this.rootElement));let p=this.options.prevent;if(c.find(m=>m instanceof HTMLElement&&(typeof p=="function"&&p?.(m)||m.hasAttribute?.("data-lenis-prevent")||o&&m.hasAttribute?.("data-lenis-prevent-touch")||l&&m.hasAttribute?.("data-lenis-prevent-wheel"))))return;if(this.isStopped||this.isLocked){s.preventDefault();return}if(!(this.options.syncTouch&&o||this.options.smoothWheel&&l)){this.isScrolling="native",this.animate.stop(),s.lenisStopPropagation=!0;return}let n=i;this.options.gestureOrientation==="both"?n=Math.abs(i)>Math.abs(e)?i:e:this.options.gestureOrientation==="horizontal"&&(n=e),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&i>0||this.animatedScroll===this.limit&&i<0))&&(s.lenisStopPropagation=!0),s.preventDefault();let a=o&&this.options.syncTouch,g=o&&s.type==="touchend"&&Math.abs(n)>5;g&&(n=this.velocity*this.options.touchInertiaMultiplier),this.scrollTo(this.targetScroll+n,{programmatic:!1,...a?{lerp:g?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit("scroll",this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent){this._preventNextNativeScrollEvent=!1;return}if(this.isScrolling===!1||this.isScrolling==="native"){let t=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-t,this.direction=Math.sign(this.animatedScroll-t),this.isStopped||(this.isScrolling="native"),this.emit(),this.velocity!==0&&(this._resetVelocityTimeout=setTimeout(()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()},400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){this.isStopped&&(this.reset(),this.isStopped=!1)}stop(){this.isStopped||(this.reset(),this.isStopped=!0)}raf=t=>{let e=t-(this.time||t);this.time=t,this.animate.advance(e*.001),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))};scrollTo(t,{offset:e=0,immediate:i=!1,lock:s=!1,duration:o=this.options.duration,easing:l=this.options.easing,lerp:h=this.options.lerp,onStart:S,onComplete:d,force:c=!1,programmatic:p=!0,userData:b}={}){if(!((this.isStopped||this.isLocked)&&!c)){if(typeof t=="string"&&["top","left","start"].includes(t))t=0;else if(typeof t=="string"&&["bottom","right","end"].includes(t))t=this.limit;else{let n;if(typeof t=="string"?n=document.querySelector(t):t instanceof HTMLElement&&t?.nodeType&&(n=t),n){if(this.options.wrapper!==window){let v=this.rootElement.getBoundingClientRect();e-=this.isHorizontal?v.left:v.top}let a=n.getBoundingClientRect();t=(this.isHorizontal?a.left:a.top)+this.animatedScroll}}if(typeof t=="number"){if(t+=e,t=Math.round(t),this.options.infinite?p&&(this.targetScroll=this.animatedScroll=this.scroll):t=w(0,t,this.limit),t===this.targetScroll){S?.(this),d?.(this);return}if(this.userData=b??{},i){this.animatedScroll=this.targetScroll=t,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),d?.(this),this.userData={};return}p||(this.targetScroll=t),this.animate.fromTo(this.animatedScroll,t,{duration:o,easing:l,lerp:h,onStart:()=>{s&&(this.isLocked=!0),this.isScrolling="smooth",S?.(this)},onUpdate:(n,a)=>{this.isScrolling="smooth",this.lastVelocity=this.velocity,this.velocity=n-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=n,this.setScroll(this.scroll),p&&(this.targetScroll=n),a||this.emit(),a&&(this.reset(),this.emit(),d?.(this),this.userData={},this.preventNextNativeScrollEvent())}})}}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.__experimental__naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?"x":"y"]}get isHorizontal(){return this.options.orientation==="horizontal"}get actualScroll(){return this.isHorizontal?this.rootElement.scrollLeft:this.rootElement.scrollTop}get scroll(){return this.options.infinite?x(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(t){this._isScrolling!==t&&(this._isScrolling=t,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(t){this._isStopped!==t&&(this._isStopped=t,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(t){this._isLocked!==t&&(this._isLocked=t,this.updateClassName())}get isSmooth(){return this.isScrolling==="smooth"}get className(){let t="lenis";return this.isStopped&&(t+=" lenis-stopped"),this.isLocked&&(t+=" lenis-locked"),this.isScrolling&&(t+=" lenis-scrolling"),this.isScrolling==="smooth"&&(t+=" lenis-smooth"),t}updateClassName(){this.cleanUpClassName(),this.rootElement.className=`${this.rootElement.className} ${this.className}`.trim()}cleanUpClassName(){this.rootElement.className=this.rootElement.className.replace(/lenis(-\w+)?/g,"").trim()}};globalThis.Lenis=L;
+//# sourceMappingURL=lenis.min.js.map
+</script>
+<script>
+/* ---------- Pickleball Hub core ----------
+ The rally story (scroll-scrubbed image frames on one canvas, with a drawn fallback), tour pins and scoreboard counters,
+ the events board, the demo join sheet, the contact form, header and menus, sound and motion switches.
+ Nothing here sends anything: no fetch except the page's own image frames, no form posts, no storage beyond this browser. */
+window.PH=(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease={o:t=>1-Math.pow(1-t,3),io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const root=document.documentElement,H=location.hash,HARNESS=/harness/.test(H),TEST=/selftest/.test(H)||HARNESS;
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+const Q=window.PH_Q||{tier:'high',step:1,dpr:2,blend:true,why:''};Q.log=Q.log||[];
+const DATA=JSON.parse($('#ph-data').textContent),C=DATA.content;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toastEl=$('#toast');let toastT=0;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2800)}
+
+/* ---------- story layout: render index k 0-239 (0-159 the rally, 160-239 the court tour), lengths in vh ---------- */
+const SEGS=[{k0:0,k1:10,len:80},{k0:10,k1:46,len:170},{k0:46,k1:66,len:130},{k0:66,k1:90,len:140},{k0:90,k1:120,len:150},{k0:120,k1:159,len:170},{k0:160,k1:239,len:340}];
+{let a=0;SEGS.forEach(s=>{s.a=a;s.b=a+s.len;a=s.b})}
+const TOTAL=SEGS[SEGS.length-1].b,N=240;
+function mapStory(x){x=clamp(x,0,TOTAL);let i=0;while(i<SEGS.length-1&&x>=SEGS[i].b)i++;const s=SEGS[i],u=clamp((x-s.a)/s.len);
+ // the hero holds its first frame for a moment so the headline can be read before the serve
+ const uu=i===0?clamp((u-.35)/.65):u;return {i,u,k:s.k0+uu*(s.k1-s.k0)}}
+const kAnim=a=>a*.8;  // render index of an animation frame (rally only)
+const HITS=[12,82,124,152].map(kAnim),BOUNCES=[58,112,140,185].map(kAnim);
+
+/* ---------- frames: the desktop set (16:9) or the phone set (9:16), loaded coarse to fine around where you are ---------- */
+const isPhone=()=>innerWidth<760&&innerHeight>innerWidth;
+const BMP=!!(window.createImageBitmap&&window.fetch&&location.protocol!=='file:');
+/* Frame index space. PC and phone alike: the rally has an in-between frame for every step
+   (k 0, 0.5, 1 ... 159 is index 0-318), then the tour (k 160-239 is index 319-398). Files hold two frames
+   stacked (s000 = index 0 and 1), so each set is 200 files. */
+const PSET={n:399,per:2,fh:768,ix:k=>k<=159?k*2:318+(k-159),url:j=>`assets/p/s${String(j).padStart(3,'0')}.webp`,edge:318};
+const DSET={n:399,per:2,fh:630,ix:PSET.ix,url:j=>`assets/d/s${String(j).padStart(3,'0')}.webp`,edge:318};
+const WC=(()=>{try{const c=document.createElement('canvas');c.width=c.height=2;return c.getContext('2d')}catch(e){return null}})();
+const F={set:isPhone()?'p':'d',fb:[],blob:[],st:new Uint8Array(400),queue:[],busy:0,MAX:4,oks:0,fails:0,absent:false,intro:[],subs:new Set(),requested:0,center:0,lastC:0,
+ get S(){return this.set==='p'?PSET:DSET},
+ get files(){return Math.ceil(this.S.n/this.S.per)},
+ ix(k){return this.S.ix(k)},
+ // keep a decoded window around where you are (all 399 decoded would be over 500 MB on a phone, 1 GB on PC):
+ // phone 49 files, about 130 MB; PC 65 files, about 370 MB. The rest wait as small compressed files.
+ get win(){return BMP?(Q.win||(this.set==='p'?(Q.tier==='low'?14:24):(Q.tier==='low'?20:32))):0},
+ decode(u){if(BMP)return fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(b=>createImageBitmap(b));
+  return new Promise((res,rej)=>{const im=new Image();im.decoding='async';im.onload=()=>res(im);im.onerror=rej;im.src=u})},
+ getBlob(j){if(this.blob[j])return Promise.resolve(this.blob[j]);return fetch(this.S.url(j)).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(b=>(this.blob[j]=b))},
+ // draw once into a tiny canvas so the browser decodes the picture now, not in the middle of a swipe
+ warm(b){try{if(WC)WC.drawImage(b,0,0,2,2)}catch(e){}return b},
+ inWin(j){const w=this.win;return !w||Math.abs(j-this.center)<=w},
+ stp(){return 1},  // every frame, on every tier (skipping frames is what made it look choppy)
+ order(j0){const n=this.files,st=this.stp(),want=[],seen=new Set();const add=j=>{j=clamp(Math.round(j),0,n-1);if(j%st&&j!==this.S.edge&&j!==n-1)j-=j%st;if(!seen.has(j)){seen.add(j);want.push(j)}};
+  for(let g=32;g>=st;g/=2){const near=[],far=[];for(let j=0;j<n;j+=g)(Math.abs(j-j0)<g*3?near:far).push(j);near.concat(far.sort((a,b)=>Math.abs(a-j0)-Math.abs(b-j0))).forEach(add)}
+  add(this.S.edge);add(n-1);return want},
+ // st per file: 0 nothing, 1 loading, 2 decoded, 3 failed, 4 compressed file only (phone, outside the window)
+ evict(){const w=this.win;if(!w)return;for(let j=0;j<this.files;j++)if(this.st[j]===2&&Math.abs(j-this.center)>w+6){const b=this.fb[j];this.fb[j]=null;this.st[j]=4;if(b&&b.close)b.close()}},
+ prioritize(k){if(this.absent)return;const j0=Math.floor(this.ix(k)/this.S.per);this.center=j0;this.evict();
+  if(!this.win){this.queue=this.order(j0).filter(j=>this.st[j]===0);return this.pump()}
+  const dir=Math.sign(j0-this.lastC)||1;this.lastC=j0;const near=[],w=this.win;
+  // ahead in the direction you're moving first, then behind
+  for(let d=0;d<=w;d++){const a=j0+d*dir;if(a>=0&&a<this.files)near.push(a)}
+  for(let d=1;d<=w;d++){const b=j0-d*dir;if(b>=0&&b<this.files)near.push(b)}
+  this.queue=near.filter(j=>this.st[j]===0||this.st[j]===4).concat(this.order(j0).filter(j=>this.st[j]===0&&!this.inWin(j)));this.pump()},
+ follow(k){if(this.win&&Math.abs(Math.floor(this.ix(k)/this.S.per)-this.center)>=2)this.prioritize(k)},
+ pump(){while(this.busy<this.MAX&&this.queue.length&&!this.absent){const j=this.queue.shift();const s0=this.st[j];if(s0===1||s0===2||s0===3)continue;
+   const full=this.inWin(j);if(!full&&s0===4)continue;this.st[j]=1;this.busy++;this.requested++;
+   const job=this.win?this.getBlob(j).then(b=>full?createImageBitmap(b):null):this.decode(this.S.url(j));
+   job.then(b=>{this.oks++;if(!b){this.st[j]=4;return}
+     if(!this.inWin(j)){this.st[j]=4;if(b.close)b.close();return}
+     this.fb[j]=this.warm(b);this.st[j]=2;this.subs.forEach(f=>f(j*this.S.per))},()=>{this.st[j]=3;this.fails++;
+   if(!this.oks&&this.fails>=6){if(this.set==='p'){Q.log.push('phone frames missing: using the desktop frames');this.reset('d');this.queue=this.order(Math.floor(this.ix(cur.k)));return}
+    this.absent=true;this.queue.length=0;Q.log.push('frames not found: drawing the court instead')}}).finally(()=>{this.busy--;this.pump()})}},
+ reset(set){this.fb.forEach(b=>b&&b.close&&b.close());this.set=set;this.fb=[];this.blob=[];this.st.fill(0);this.oks=this.fails=0;this.center=this.lastC=0},
+ has(i){const S=this.S;return i>=0&&i<S.n&&!!this.fb[Math.floor(i/S.per)]},
+ // one frame: the decoded file and where the frame sits in it
+ frame(i){const S=this.S,b=this.fb[Math.floor(i/S.per)];if(!b)return null;if(S.per===1)return {im:b,sy:0,w:b.width,h:b.height};
+  const h=S.fh||b.height/S.per;return {im:b,sy:(i%S.per)*h,w:b.width,h}},
+ near(x){const n=this.S.n,f=clamp(Math.floor(x),0,n-1);if(this.has(f))return f;for(let d=1;d<n;d++){if(this.has(f-d))return f-d;if(this.has(f+d))return f+d}return -1},
+ next(f){for(let d=1;d<=2*this.stp();d++)if(this.has(f+d))return f+d;return -1},
+ loadIntro(){return Promise.all(Array.from({length:12},(_,i)=>this.decode(`assets/${this.set}/i${String(i).padStart(2,'0')}.webp`).then(b=>this.intro[i]=this.warm(b),()=>null)))}
+};
+
+/* ---------- drawing ---------- */
+const cv=$('#court'),cx=cv.getContext('2d',{alpha:false});
+const meta=()=>F.set==='p'?DATA.meta_p:DATA.meta_d;
+let VW=0,VH=0,DPR=1;
+function fit(iw,ih){const s=Math.max(VW/iw,VH/ih),w=iw*s,h=ih*s;return {x:(VW-w)/2,y:(VH-h)/2,w,h}}
+function size(){const r=cv.getBoundingClientRect();VW=r.width||innerWidth;VH=r.height||innerHeight;DPR=Math.min(devicePixelRatio||1,Q.dpr||2,Math.max(1,(F.set==='p'?900:760)/(VH||1)));if(F.set==='p')DPR=Math.min(DPR,1.25);
+ const W=Math.round(VW*DPR),Hh=Math.round(VH*DPR);if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh}cur.drawn=-1}
+function lerpMeta(arr,k){const f=Math.floor(k),c=Math.min(arr.length-1,f+1),t=k-f,a=arr[clamp(f,0,arr.length-1)],b=arr[c];return a.map((v,i)=>v+(b[i]-v)*t)}
+function greybox(k){
+ const m=meta(),g=fit(m.w,m.h);
+ const bg=cx.createLinearGradient(0,0,0,VH);bg.addColorStop(0,'#141c27');bg.addColorStop(.55,'#0b0f14');bg.addColorStop(1,'#10241d');cx.fillStyle=bg;cx.fillRect(0,0,VW,VH);
+ // a court seen from behind the baseline, rising to a plan view during the tour
+ const tour=clamp((k-160)/30),hz=g.y+g.h*(.42-.22*tour),cxm=g.x+g.w*.5,nb=g.w*(.12+.2*tour),fb=g.w*(.9-.3*tour),bot=g.y+g.h*(1.02-.05*tour);
+ cx.fillStyle='#1d5e4a';cx.beginPath();cx.moveTo(cxm-nb*1.6,hz);cx.lineTo(cxm+nb*1.6,hz);cx.lineTo(cxm+fb*1.25,bot);cx.lineTo(cxm-fb*1.25,bot);cx.fill();
+ cx.fillStyle='#1f4f9a';cx.beginPath();cx.moveTo(cxm-nb,hz);cx.lineTo(cxm+nb,hz);cx.lineTo(cxm+fb,bot);cx.lineTo(cxm-fb,bot);cx.fill();
+ cx.strokeStyle='rgba(242,241,234,.85)';cx.lineWidth=Math.max(1.5,g.w*.003);cx.stroke();
+ const ny=hz+(bot-hz)*.33,nw=nb+(fb-nb)*.33;cx.beginPath();cx.moveTo(cxm-nw*1.1,ny);cx.lineTo(cxm+nw*1.1,ny);cx.lineWidth=Math.max(2,g.w*.005);cx.stroke();
+ cx.beginPath();cx.moveTo(cxm,hz);cx.lineTo(cxm,bot);cx.lineWidth=Math.max(1,g.w*.002);cx.stroke();
+ // floodlight glow
+ const gl=cx.createRadialGradient(cxm,g.y,0,cxm,g.y,g.h*.8);gl.addColorStop(0,'rgba(255,255,240,.18)');gl.addColorStop(1,'rgba(255,255,240,0)');cx.fillStyle=gl;cx.fillRect(0,0,VW,VH);
+ if(k<=159){const [bx,by,d]=lerpMeta(m.ball,k),r=Math.max(3,g.h*.045/Math.max(.4,d));
+  cx.fillStyle='#dcf23c';cx.beginPath();cx.arc(g.x+bx*g.w,g.y+by*g.h,r,0,7);cx.fill();
+  cx.fillStyle='rgba(11,15,20,.55)';for(let i=0;i<5;i++){cx.beginPath();cx.arc(g.x+bx*g.w+Math.cos(i*1.3)*r*.5,g.y+by*g.h+Math.sin(i*1.3)*r*.5,r*.13,0,7);cx.fill()}}
+}
+function drawImg(im,al){const g=fit(im.width,im.height);cx.globalAlpha=al;cx.drawImage(im,g.x,g.y,g.w,g.h);cx.globalAlpha=1}
+function drawFrame(fr,al){const g=fit(fr.w,fr.h);cx.globalAlpha=al;cx.drawImage(fr.im,0,fr.sy,fr.w,fr.h,g.x,g.y,g.w,g.h);cx.globalAlpha=1}
+const cur={k:0,drawn:-1,intro:-1};
+function draw(force){
+ const k=cur.k;if(!force&&Math.abs(k-cur.drawn)<.005&&cur.intro<0)return;
+ cx.setTransform(DPR,0,0,DPR,0,0);
+ if(cur.intro>=0&&F.intro[cur.intro]){drawImg(F.intro[cur.intro],1);cur.drawn=-1;return}
+ const x=F.ix(k),f=F.near(x);
+ if(f<0){greybox(k);cur.drawn=k;return}
+ drawFrame(F.frame(f),1);
+ // fade toward the next frame by how far you are between the two, never across the cut from the rally to the tour
+ if((Q.blend||Q.tier!=='low')&&f<=x){const n=F.next(f),E=F.S.edge;if(n>0&&!(f<=E&&n>E)){const t=clamp((x-f)/(n-f));if(t>.02)drawFrame(F.frame(n),t)}}
+ cur.drawn=k;
+}
+F.subs.add(i=>{if(Math.abs(i-F.ix(cur.k))<8||cur.drawn<0)draw(true)});
+
+/* ---------- motion mode: the sticky stage and everything scrubbed by it ---------- */
+const story=$('#story'),shots=$$('.shot',story),pinsEl=$('#pins'),board=$('#board');
+const motion=root.classList.contains('js')&&!root.classList.contains('rm');
+board.innerHTML=C.stats.map(s=>`<div><b data-n="${s.n}" data-s="${esc(s.suffix)}">${s.n.toLocaleString(C.locale)}${esc(s.suffix)}</b><span>${esc(s.label)}</span></div>`).join('');
+const PINS=[['courts','8 premium indoor courts'],['lounge','Community lounge'],['event','Event space'],['shop','Pro shop'],['parking','Ample parking']];
+pinsEl.innerHTML=PINS.map(([id,l])=>`<div class="pin" data-p="${id}"><i></i><span>${esc(l)}</span></div>`).join('');
+const pinEls=$$('.pin',pinsEl),boardB=$$('b',board);
+const SC=TOUCH?.9:1;  // phones: a slightly shorter story
+const stageEl=$('.stage',story);let storyTop=0,vhPx=innerHeight,lastW=innerWidth;
+// the stage is 100lvh, which stays put while a phone's address bar slides in and out; measure that, not innerHeight
+/* Headlines: two columns must fit the screen. Shrink the gap first (down to 5vw), then the type. */
+function fitHl(){document.querySelectorAll('.hl').forEach(h=>{h.style.removeProperty('--k');h.style.removeProperty('column-gap');
+ const cs=getComputedStyle(h);if(cs.flexDirection!=='row'||h.children.length<2)return;
+ const avail=h.clientWidth;if(!avail)return;let w=0;for(const c of h.children)w+=c.getBoundingClientRect().width;
+ const gap=parseFloat(cs.columnGap)||0;if(w+gap<=avail)return;
+ const g=Math.max(innerWidth*.05,avail-w);h.style.columnGap=Math.min(gap,g)+'px';
+ if(w+Math.min(gap,g)>avail)h.style.setProperty('--k',Math.max(.5,((avail-innerWidth*.05)/w)*.98).toFixed(3))})}
+function layout(){vhPx=(stageEl&&stageEl.getBoundingClientRect().height)||innerHeight;lastW=innerWidth;story.style.setProperty('--story-h',(TOTAL*SC+100)+'vh');storyTop=story.getBoundingClientRect().top+scrollY;fitHl();size()}
+function storyX(){return (scrollY-storyTop)/vhPx*100/SC}
+let lastSeg=-1,lastK=0;
+// tour pins follow the projected spots of the frame on screen
+function placePins(k){const tk=k-160;
+ if(k>=160){const md=meta(),g=fit(md.w,md.h);
+  pinEls.forEach(p=>{const arr=md.pins[p.dataset.p];const [px,py,vis]=lerpMeta(arr,clamp(tk,0,arr.length-1));
+   const sx=g.x+px*g.w,sy=g.y+py*g.h,inside=sx>VW*.05&&sx<VW*.95&&sy>vhPx*.18&&sy<vhPx*.62;
+   const show=vis>.5&&inside&&!(p.dataset.p==='courts'&&tk>30);
+   p.classList.toggle('on',show);p.style.transform=`translate(${sx-6}px,${sy-6}px)`})}
+ else pinEls.forEach(p=>p.classList.remove('on'))}
+/* the picture eases toward where you've scrolled (a scrub, as on Brace and Pearl Hour): a wheel step or a flick
+   plays as one smooth glide through every frame in between, instead of jumping there and stopping */
+const TAU=TEST?0:TOUCH?.06:.17;let sx=null,sraf=0,slast=0;
+function scrubTick(t){sraf=0;const tx=storyX(),dt=Math.min(.1,Math.max(0,(t-slast)/1000));slast=t;
+ if(sx===null||!TAU||Math.abs(tx-sx)>320)sx=tx;else sx+=(tx-sx)*(1-Math.exp(-dt/TAU));
+ if(Math.abs(tx-sx)<.01)sx=tx;update(sx);if(sx!==tx)sraf=requestAnimationFrame(scrubTick)}
+function glideTo(){if(!sraf){slast=performance.now();sraf=requestAnimationFrame(scrubTick)}}
+function update(xs){
+ if(xs===undefined)sx=storyX();
+ const x=xs===undefined?sx:xs,m=mapStory(x);cur.k=m.k;F.follow(m.k);
+ // which words show: each shot's words rise once its slice of the scroll is under way, and leave near its end
+ shots.forEach((el,i)=>{const s=SEGS[i];const u=(x-s.a)/s.len;let on;
+  if(i===0)on=x<s.len*.72;else if(i===SEGS.length-1)on=u>.05&&x<TOTAL+60;else on=u>.08&&u<.9;
+  el.classList.toggle('on',on);if(i===0)el.inert=!on})
+ // the serve headline stretches wider as the ball leaves the paddle
+ if(m.i===1&&!TOUCH)shots[1].style.setProperty('--wd',Math.round(72+52*ease.o(clamp(m.u*1.6))));
+ // tour: pins follow the projected spots, the scoreboard counts up
+ const tk=m.k-160;placePins(m.k);
+ const cnt=clamp((tk-48)/26);
+ boardB.forEach((b,i)=>{const n=+b.dataset.n,t=clamp(cnt*1.25-i*.08),v=Math.round(n*ease.o(t));const tx=v.toLocaleString(C.locale)+(t>=1?b.dataset.s:'');if(b.textContent!==tx)b.textContent=tx;b.parentNode.classList.toggle('lit',t>0)});
+ // sound on hits and bounces as the ball passes them
+ if(SND.on&&m.k<=160){const a=Math.min(lastK,m.k),b=Math.max(lastK,m.k);if(b-a<20){HITS.forEach(h=>{if(h>a&&h<=b)SND.hit()});BOUNCES.forEach(h=>{if(h>a&&h<=b)SND.bounce()})}}
+ lastK=m.k;
+ if(m.i!==lastSeg){lastSeg=m.i;F.prioritize(Math.round(m.k))}
+ draw();
+ hdr.classList.toggle('solid',scrollY>40);
+}
+
+/* ---------- the lights coming on, once, when the page opens at the top ---------- */
+function intro(){
+ const L=$('#lights');if(scrollY>20||TEST)return Promise.resolve();
+ L.style.transition='none';L.style.opacity=1;
+ // on a slow connection, skip the lights rather than hold a dark screen
+ return Promise.race([F.loadIntro(),new Promise(r=>setTimeout(r,1600))]).then(()=>new Promise(res=>{
+  const have=F.intro.filter(Boolean).length;L.style.transition='';
+  if(have<6){L.style.opacity=0;cur.intro=-1;draw(true);return res()}
+  L.style.opacity=0;let i=0;const t0=performance.now();
+  (function step(t){const n=Math.min(11,Math.floor((t-t0)/90));if(n!==i||i===0){i=n;cur.intro=n;draw(true)}
+   if(scrollY>20||n>=11){cur.intro=-1;draw(true);return res()}requestAnimationFrame(step)})(t0)}));
+}
+
+/* ---------- header, menus, in-page links ---------- */
+const hdr=$('#hdr'),mnav=$('#mnav'),menub=$('.menub');
+function openNav(o){if(lenis){if(o)lenis.stop();else lenis.start()}if(o){mnav.hidden=false;requestAnimationFrame(()=>mnav.classList.add('on'));menub.setAttribute('aria-expanded','true');$('.x',mnav).focus()}
+ else{mnav.classList.remove('on');menub.setAttribute('aria-expanded','false');setTimeout(()=>{if(!mnav.classList.contains('on'))mnav.hidden=true},260);menub.focus()}}
+menub.addEventListener('click',()=>openNav(true));$('.x',mnav).addEventListener('click',()=>openNav(false));
+mnav.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)});
+let lenis=null;
+function goTo(target){
+ const top=typeof target==='number'?target:target.getBoundingClientRect().top+scrollY;
+ if(lenis)lenis.scrollTo(top,{duration:1.4});else scrollTo({top,behavior:root.classList.contains('rm')?'auto':'smooth'})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
+ if(mnav.classList.contains('on'))openNav(false);
+ if(a.dataset.filter)setFilter(a.dataset.filter,true);
+ if(a.dataset.go!=null&&motion){e.preventDefault();const s=SEGS[+a.dataset.go];goTo(storyTop+(s.a+(+a.dataset.go?s.len*.12:0))*vhPx/100);history.replaceState(null,'',a.getAttribute('href'));return}
+ const el=id&&document.getElementById(id);if(el&&id!=='top'){e.preventDefault();goTo(el);history.replaceState(null,'','#'+id)}
+ else if(id==='top'){e.preventDefault();goTo(0)}});
+// which nav item is current
+const navMap={events:'#events',community:'#community',membership:'#membership',contact:'#contact'};
+const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const h=navMap[en.target.id]||'#top';
+ $$('.nav a').forEach(a=>{if(a.getAttribute('href')===h&&!a.dataset.filter)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
+[story,...Object.keys(navMap).map(id=>document.getElementById(id))].forEach(el=>navObs.observe(el));
+$$('.nav a').forEach(a=>a.removeAttribute('aria-current'));
+
+/* reveal on scroll: once, small rise */
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rvObs.unobserve(en.target)}}),{rootMargin:'0px 0px -12% 0px'});
+$$('.rv').forEach(el=>rvObs.observe(el));
+
+/* ---------- events board: a weekly demo schedule turned into real dates from today ---------- */
+const dayN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],monN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const tfmt=hm=>{let [h,m]=hm.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return m?`${h}:${String(m).padStart(2,'0')} ${ap}`:`${h} ${ap}`};
+function occurs(s,d){const dow=d.getDay();if(s.days)return s.days.includes(dow);
+ if(s.nth)return dow===s.nth[1]&&Math.ceil(d.getDate()/7)===s.nth[0];
+ if(s.last!=null){if(dow!==s.last)return false;const n=new Date(d);n.setDate(d.getDate()+7);return n.getMonth()!==d.getMonth()}return false}
+function schedule(now,days){const out=[],t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ for(let i=0;i<days;i++){const d=new Date(t0);d.setDate(t0.getDate()+i);C.sessions.forEach(s=>{if(!occurs(s,d))return;
+  const [eh,em]=s.end.split(':').map(Number),end=new Date(d);end.setHours(eh,em,0,0);if(end<=now)return;
+  out.push({s,d,key:s.id+'@'+ymd(d),today:i===0,inDays:i})})}
+ return out.sort((a,b)=>a.d-b.d||a.s.start.localeCompare(b.s.start))}
+const spotsLeft=o=>{let h=0;for(const c of o.key)h=(h*31+c.charCodeAt(0))>>>0;const taken=Math.floor(o.s.cap*(.35+(h%50)/100));return Math.max(1,o.s.cap-taken-(joined.has(o.key)?1:0))};
+let joined=new Set(store.get('ph-joined',[]));
+function pick(f,now=new Date()){
+ if(f==='today')return schedule(now,1);
+ const dedupe=(list,per)=>{const c={};return list.filter(o=>{c[o.s.id]=(c[o.s.id]||0)+1;return c[o.s.id]<=per})};
+ if(f==='week')return schedule(now,7).filter((o,i,a)=>!(o.s.days&&o.s.days.length===7)||a.findIndex(x=>x.s.id===o.s.id)===i);
+ if(f==='month')return dedupe(schedule(now,31).filter(o=>!(o.s.days&&o.s.days.length===7)),2).slice(0,12);
+ if(f==='tournaments')return schedule(now,92).filter(o=>o.s.type==='tournament');
+ if(f==='clinics')return schedule(now,31).filter(o=>o.s.type==='clinic').slice(0,12);
+ return []}
+const TYPE={social:'Open play',clinic:'Clinic',league:'League',tournament:'Tournament'};
+function cardHtml(o){const j=joined.has(o.key);return `<li class="card${j?' joined':''}" data-key="${o.key}">
+ <div class="dt" aria-hidden="true"><span>${o.today?'Today':dayN[o.d.getDay()]}</span><b>${o.d.getDate()}</b><span>${monN[o.d.getMonth()]}</span></div>
+ <div><h3>${esc(o.s.title)}</h3><p class="tm"><span class="sr">${dayN[o.d.getDay()]} ${monN[o.d.getMonth()]} ${o.d.getDate()}, </span>${tfmt(o.s.start)} to ${tfmt(o.s.end)} · ${esc(o.s.court)}</p>
+ <div class="tags"><span class="tag t-${o.s.type}">${TYPE[o.s.type]}</span><span class="tag">${esc(o.s.level)}</span>${o.s.days&&o.s.days.length===7?'<span class="tag">Every day</span>':''}</div></div>
+ <div class="row"><span class="spots">${j?'You\'re on the list':spotsLeft(o)+' spots left'}</span><button class="btn" type="button" data-join="${o.key}" aria-label="${j?'View your spot':'Join'}: ${esc(o.s.title)}, ${dayN[o.d.getDay()]} ${monN[o.d.getMonth()]} ${o.d.getDate()}">${j?'Joined':'Join'}</button></div></li>`}
+const cards=$('#cards'),filters=$('#filters'),pill=$('.pill',filters),evlive=$('#evlive');
+const EMPTY={today:'Nothing else on court today. Tomorrow starts with Morning Open Play at 6 AM.',tournaments:'No tournaments in the next three months.',clinics:'No clinics in the next month.'};
+let curF='week',curList=[];
+function placePill(btn,anim){const r=btn.getBoundingClientRect(),p=filters.getBoundingClientRect();pill.style.transition=anim?'':'none';pill.style.width=r.width+'px';pill.style.height=r.height+'px';pill.style.transform=`translate(${r.left-p.left+filters.scrollLeft}px,${r.top-p.top}px)`;if(!anim)pill.offsetWidth}
+function setFilter(f,kbd){curF=f;const btn=$(`[data-f="${f}"]`,filters);$$('button',filters).forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));placePill(btn,!kbd);
+ curList=pick(f);cards.innerHTML=curList.length?curList.map(cardHtml).join(''):`<li class="empty">${EMPTY[f]||'Nothing scheduled.'}</li>`;
+ evlive.textContent=`${btn.textContent}: ${curList.length} ${curList.length===1?'session':'sessions'}`;
+ // cards rise in with a short uneven stagger, but not when the filter was changed from the keyboard
+ if(!kbd&&!root.classList.contains('rm')&&cards.animate)$$('.card',cards).slice(0,9).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:[0,40,75,105,130,150,170,185,200][i],easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'}))}
+filters.addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b&&b.dataset.f!==curF)setFilter(b.dataset.f,e.detail===0)});
+addEventListener('resize',()=>placePill($(`[data-f="${curF}"]`,filters),false));
+cards.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if(!b)return;const o=curList.find(x=>x.key===b.dataset.join);if(o)openJoin(o)});
+
+/* ---------- the sheet: a demo join for a session or a membership ---------- */
+const sheet=$('#sheet'),shIn=$('#shIn');let sheetBack=null;
+function openSheet(html,back){shIn.innerHTML=`<div class="grab" aria-hidden="true"></div><button class="x" type="button" aria-label="Close">×</button>`+html;sheetBack=back||document.activeElement;
+ if(sheet.showModal)sheet.showModal();else sheet.setAttribute('open','');if(lenis)lenis.stop();$('.x',shIn).addEventListener('click',closeSheet);const f=$('[data-first]',shIn);if(f)f.focus()}
+function closeSheet(){if(sheet.close)sheet.close();else sheet.removeAttribute('open')}
+sheet.addEventListener('close',()=>{if(lenis)lenis.start();if(sheetBack&&sheetBack.focus)sheetBack.focus()});
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+const tick='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#0b0f14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function openJoin(o){const j=joined.has(o.key),when=`${dayN[o.d.getDay()]} ${monN[o.d.getMonth()]} ${o.d.getDate()}`;
+ const body=done=>done?`<div class="done"><div class="tick">${tick}</div><h3 id="shTitle">You're on the list</h3><p>${esc(o.s.title)}, ${when} at ${tfmt(o.s.start)}. This is a demo, so nothing was booked or sent; your spot is saved in this browser only.</p>
+  <p><button class="btn ghost" type="button" data-leave>Leave this session</button> <button class="btn" type="button" data-first data-close>Done</button></p></div>`
+ :`<p class="eyebrow">${TYPE[o.s.type]}</p><h3 id="shTitle">${esc(o.s.title)}</h3><dl class="det"><dt>When</dt><dd>${when}, ${tfmt(o.s.start)} to ${tfmt(o.s.end)}</dd><dt>Where</dt><dd>${esc(o.s.court)}</dd><dt>Level</dt><dd>${esc(o.s.level)}</dd><dt>Spots</dt><dd>${spotsLeft(o)} of ${o.s.cap} left</dd></dl>
+  <p>${esc(o.s.desc)}</p><p class="demo-note">Demo: saving a spot here books nothing and sends nothing.</p><button class="btn" type="button" data-first data-save style="width:100%">Save my spot</button>`;
+ openSheet(body(j));
+ shIn.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.hasAttribute('data-save')){joined.add(o.key);store.set('ph-joined',[...joined]);shIn.innerHTML=shIn.innerHTML.split('<p class="eyebrow">')[0]+body(true);$('.x',shIn).addEventListener('click',closeSheet);$('[data-first]',shIn).focus();refreshCard(o)}
+  else if(t.hasAttribute('data-leave')){joined.delete(o.key);store.set('ph-joined',[...joined]);refreshCard(o);closeSheet();toast(`You left ${o.s.title} on ${when}.`)}
+  else if(t.hasAttribute('data-close'))closeSheet()}}
+function refreshCard(o){const li=$(`[data-key="${o.key}"]`,cards);if(li){const t=document.createElement('template');t.innerHTML=cardHtml(o).trim();li.replaceWith(t.content.firstChild);sheetBack=$(`[data-key="${o.key}"] [data-join]`,cards)}}
+
+/* ---------- contact: open-now badge and a form that stays on the page ---------- */
+function openNow(){const now=new Date(),h=now.getHours()+now.getMinutes()/60,o=C.hours.open,c=C.hours.close,el=$('#openNow');
+ const yes=h>=o&&h<c;el.classList.toggle('yes',yes);$('span',el).textContent=yes?`Open now, until ${tfmt(c+':00')}`:`Closed now, opens at ${tfmt(o+':00')}`}
+openNow();setInterval(openNow,60000);
+const cform=$('#cform'),cerr=$('#cerr');
+cform.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(cform),n=String(fd.get('name')||'').trim(),m=String(fd.get('email')||'').trim(),msg=String(fd.get('msg')||'').trim();
+ const bad=!n?['name','Add your name.']:!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)?['email','Add an email address we could reply to.']:!msg?['msg','Add a short message.']:null;
+ if(bad){cerr.textContent=bad[1];cform.elements[bad[0]].focus();return}
+ cerr.textContent='';cform.innerHTML=`<div class="done" style="text-align:left"><div class="tick" style="margin:0 0 14px;width:52px;height:52px;border-radius:50%;background:var(--ball);display:grid;place-items:center">${tick}</div><h3 class="disp" style="font-size:30px;margin:0" tabindex="-1" id="cdone">Thanks, ${esc(n.split(' ')[0])}.</h3><p style="color:var(--mut)">This is a demo, so your message about ${esc(String(fd.get('topic')).toLowerCase())} was not sent anywhere. On a live site, the club would reply to ${esc(m)}.</p></div>`;$('#cdone').focus()});
+
+/* ---------- sound (off until you turn it on; synthesized, no files) and the motion switch ---------- */
+const SND={on:false,ac:null,
+ ensure(){if(!this.ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;this.ac=new A()}if(this.ac.state==='suspended')this.ac.resume();return true},
+ blip(f0,f1,dur,vol){if(!this.ensure())return;const a=this.ac,t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)},
+ hit(){this.blip(1400,520,.07,.22)},bounce(){this.blip(700,260,.09,.16)}};
+const soundSw=$('#soundSw'),motionSw=$('#motionSw');
+soundSw.addEventListener('click',()=>{SND.on=!SND.on;soundSw.setAttribute('aria-checked',SND.on);if(SND.on){SND.hit();toast('Ball sounds on: you\'ll hear each hit and bounce as you scroll the rally.')}});
+motionSw.setAttribute('aria-checked',String(!root.classList.contains('rm')));
+motionSw.addEventListener('click',()=>{const off=motionSw.getAttribute('aria-checked')==='true';try{localStorage.setItem('ph-motion',off?'off':'on')}catch(e){}
+ toast(off?'Motion off: reloading with still pictures.':'Motion on: reloading with the full rally.');setTimeout(()=>location.reload(),900)});
+
+/* footer ball: rolls in as the footer arrives */
+const rb=$('#restball');let footOn=true;
+if(window.IntersectionObserver){footOn=false;new IntersectionObserver(es=>{footOn=es[0].isIntersecting;if(footOn)footerBall()}).observe(rb.parentNode)}
+function footerBall(){const r=rb.parentNode.getBoundingClientRect(),t=clamp(1-(r.top-innerHeight*.35)/(innerHeight*.55));rb.style.setProperty('--bx',(8+62*ease.o(t))+'%');rb.style.setProperty('--br',(ease.o(t)*620)+'deg')}
+
+/* ---------- start ---------- */
+function start(){
+ placePill($('[data-f="week"]',filters),false);setFilter('week',true);
+ if(!motion){root.classList.remove('mo');addEventListener('scroll',()=>{hdr.classList.toggle('solid',scrollY>40);footerBall()},{passive:true});hdr.classList.toggle('solid',scrollY>40);footerBall();return}
+ root.classList.add('mo');layout();
+ if(window.Lenis&&matchMedia('(pointer:fine)').matches&&!TEST){lenis=new Lenis({lerp:.11,wheelMultiplier:.9});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}
+ let ticking=false;const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;if(footOn)footerBall();hdr.classList.toggle('solid',scrollY>40);glideTo()})};
+ addEventListener('scroll',onScroll,{passive:true});
+ addEventListener('resize',()=>{if(TOUCH&&innerWidth===lastW){size();draw(true);return}const was=F.set;if(was!==(isPhone()?'p':'d')&&!F.absent)F.reset(isPhone()?'p':'d');layout();F.prioritize(Math.round(cur.k));update()});
+ F.prioritize(0);update();
+ if(location.hash&&/^#(events|community|membership|contact)$/.test(location.hash))setTimeout(()=>goTo(document.querySelector(location.hash)),60);
+ intro().then(update);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHl();placePill($(`[data-f="${curF}"]`,filters),false)});
+}
+start();
+return {SEGS,TOTAL,N,mapStory,kAnim,HITS,BOUNCES,F,cur,draw,greybox,schedule,pick,occurs,setFilter,openJoin,openSheet,closeSheet,joined,store,toast,SND,Q,DATA,C,storyX,update,layout,meta,fit,lerpMeta,goTo,tfmt,ymd,get lenis(){return lenis}};
+})();
+
+</script>
+<script>
+/* ---------- membership: tiers, demo prices and the 3D paddle ----------
+ three.js loads only when the membership section comes near. Drag spins the paddle with momentum and a spring that
+ settles it face-on; picking a tier flips it to that tier's paddle (instantly when picked from the keyboard or with
+ motion off). If WebGL or three.js is missing, a flat drawing of the same paddle takes its place. Nothing is charged. */
+window.PH_B=(()=>{
+const PH=window.PH,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],C=PH.C,root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fmt=new Intl.NumberFormat(C.locale||'en-US',{style:'currency',currency:C.currency||'USD',maximumFractionDigits:0});
+const LOOK={
+ new:{face:'#f2f1ea',stripe:'#1f4f9a',accent:'#dcf23c',edge:'#1f4f9a',grip:'#1f4f9a',cap:'#0b0e12',ink:'#1f4f9a',mark:'ROOKIE',carbon:false},
+ regular:{face:'#14181d',stripe:'#dcf23c',accent:'#ff5b3a',edge:'#0b0e12',grip:'#f2f1ea',cap:'#0b0e12',ink:'#f2f1ea',mark:'REGULAR',carbon:false},
+ competitor:{face:'#191c21',stripe:'#ff5b3a',accent:'#dcf23c',edge:'#ff5b3a',grip:'#0b0e12',cap:'#ff5b3a',ink:'#f2f1ea',mark:'PRO',carbon:true}};
+const tiersEl=$('#tiers'),incl=$('#incl'),joinBtn=$('#joinTier'),stage=$('#pstage');
+let cur=(C.tiers.find(t=>t.featured)||C.tiers[0]).id;
+tiersEl.innerHTML=C.tiers.map(t=>`<button class="tier" type="button" role="radio" data-t="${t.id}" aria-checked="${t.id===cur}" tabindex="${t.id===cur?0:-1}">
+ <span class="nm">${esc(t.name)}</span><span class="tg">${esc(t.tag)}${t.featured?' · most picked':''}</span><span class="pr">${fmt.format(t.price)}<small>a month</small></span></button>`).join('');
+function show(id,how){cur=id;const t=C.tiers.find(x=>x.id===id);
+ $$('.tier',tiersEl).forEach(b=>{const on=b.dataset.t===id;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+ incl.innerHTML=t.items.map(i=>`<li>${esc(i)}</li>`).join('');joinBtn.textContent=`Join as ${t.name}`;
+ svgLook(id);if(P.ready)P.setTier(id,how)}
+tiersEl.addEventListener('click',e=>{const b=e.target.closest('.tier');if(b&&b.dataset.t!==cur)show(b.dataset.t,e.detail===0?'instant':'flip')});
+tiersEl.addEventListener('keydown',e=>{const i=C.tiers.findIndex(t=>t.id===cur),d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();
+ const n=C.tiers[(i+d+C.tiers.length)%C.tiers.length].id;show(n,'instant');$(`[data-t="${n}"]`,tiersEl).focus()});
+joinBtn.addEventListener('click',()=>{const t=C.tiers.find(x=>x.id===cur);
+ const done=`<div class="done"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#0b0f14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 id="shTitle">Welcome to the Hub</h3><p>That's the end of the demo: on a live site you would pay and pick a start date here. Nothing was charged and nothing was sent.</p><button class="btn" type="button" data-first data-close>Done</button></div>`;
+ PH.openSheet(`<p class="eyebrow">Membership</p><h3 id="shTitle">${esc(t.name)}</h3><dl class="det"><dt>Price</dt><dd>${fmt.format(t.price)} a month (demo price)</dd><dt>Includes</dt><dd>${t.items.map(esc).join('<br>')}</dd></dl><p class="demo-note">Demo: no payment is taken and nothing is sent.</p><button class="btn" type="button" data-first data-go style="width:100%">Start my membership</button>`);
+ const shIn=$('#shIn');shIn.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-go')){shIn.querySelectorAll(':scope > :not(.grab):not(.x)').forEach(n=>n.remove());shIn.insertAdjacentHTML('beforeend',done);$('[data-first]',shIn).focus()}else if(b.hasAttribute('data-close'))PH.closeSheet()}});
+
+/* flat fallback */
+function svgLook(id){const L=LOOK[id];const set=(s,a,v)=>{const e=$(s,stage);if(e)e.setAttribute(a,v)};set('#fbFace','fill',L.face);set('#fbFace','stroke',L.edge);set('#fbStripe','fill',L.stripe);set('#fbGrip','fill',L.grip);set('#fbCap','fill',L.cap)}
+
+/* ---------- the three.js paddle ---------- */
+const P={ready:false,failed:false,
+ init(){
+  const T=window.THREE;if(!T)throw new Error('three.js missing');
+  const cv=document.createElement('canvas');stage.prepend(cv);
+  const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
+  r.setPixelRatio(Math.min(devicePixelRatio||1,PH.Q.dpr||2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,9.8);
+  const pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;
+  const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(3,5,6);sc.add(key);
+  const rim=new T.DirectionalLight(0xff8a6a,1.2);rim.position.set(-5,2,-4);sc.add(rim);
+  const lime=new T.DirectionalLight(0xe6ff80,.6);lime.position.set(4,-3,-5);sc.add(lime);
+  // face outline: a paddle face 1.9 wide and 2.7 tall, rounder at the top
+  const W=1.9,Hf=2.7;
+  const outline=(w,h,rt,rb)=>{const s=new T.Shape(),x0=-w/2,x1=w/2;s.moveTo(x0+rb,0);s.lineTo(x1-rb,0);s.quadraticCurveTo(x1,0,x1,rb);s.lineTo(x1,h-rt);s.quadraticCurveTo(x1,h,x1-rt,h);s.lineTo(x0+rt,h);s.quadraticCurveTo(x0,h,x0,h-rt);s.lineTo(x0,rb);s.quadraticCurveTo(x0,0,x0+rb,0);return s};
+  const D=.11,BV=.035;
+  const g=new T.Group();sc.add(g);
+  const coreGeo=new T.ExtrudeGeometry(outline(W,Hf,.62,.42),{depth:D,bevelEnabled:true,bevelThickness:BV,bevelSize:BV,bevelSegments:3,curveSegments:24});coreGeo.translate(0,0,-D/2);
+  const edgeGeo=new T.ExtrudeGeometry(outline(W+.1,Hf+.08,.66,.46),{depth:D*.92,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:2,curveSegments:24});edgeGeo.translate(0,-.04,-D*.46);
+  const mEdge=new T.MeshStandardMaterial({roughness:.45,metalness:.1});const mCore=new T.MeshStandardMaterial({color:0x0b0e12,roughness:.6});
+  g.add(new T.Mesh(edgeGeo,mEdge),new T.Mesh(coreGeo,mCore));
+  // face decals (front and back) carry the tier's design
+  const decal=()=>{const geo=new T.ShapeGeometry(outline(W-.02,Hf-.02,.6,.4),24);geo.translate(0,.01,0);const uv=geo.attributes.uv,pos=geo.attributes.position;
+   for(let i=0;i<uv.count;i++)uv.setXY(i,(pos.getX(i)+W/2)/W,pos.getY(i)/Hf);return geo};
+  const fc=document.createElement('canvas');fc.width=512;fc.height=728;const tex=new T.CanvasTexture(fc);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+  const mFace=new T.MeshPhysicalMaterial({map:tex,roughness:.5,metalness:0,clearcoat:.4,clearcoatRoughness:.35});
+  const front=new T.Mesh(decal(),mFace);front.position.z=D/2+BV+.002;const back=new T.Mesh(decal(),mFace);back.rotation.y=Math.PI;back.position.z=-(D/2+BV+.002);g.add(front,back);
+  // throat, grip and butt cap
+  const gc=document.createElement('canvas');gc.width=64;gc.height=256;const gt=new T.CanvasTexture(gc);gt.wrapS=gt.wrapT=T.RepeatWrapping;gt.repeat.set(2,1);gt.colorSpace=T.SRGBColorSpace;
+  const mGrip=new T.MeshStandardMaterial({map:gt,roughness:.85}),mCap=new T.MeshStandardMaterial({roughness:.4,metalness:.2});
+  const throat=new T.Mesh(new T.CylinderGeometry(.34,.2,.34,24),mEdge);throat.position.y=-.1;throat.scale.z=.48;
+  const grip=new T.Mesh(new T.CapsuleGeometry(.2,1.22,6,24),mGrip);grip.position.y=-.9;grip.scale.z=.74;
+  const cap=new T.Mesh(new T.CylinderGeometry(.25,.25,.12,24),mCap);cap.position.y=-1.68;cap.scale.z=.78;g.add(throat,grip,cap);
+  g.position.y=-.5;
+  const tilt=new T.Group();sc.remove(g);tilt.add(g);sc.add(tilt);tilt.rotation.z=-.16;tilt.rotation.x=.08;
+  this.T=T;Object.assign(this,{r,sc,cam,g,tilt,fc,tex,gc,gt,mEdge,mGrip,mCap,mFace});
+  this.paint(cur);this.size();
+  // drag to spin: momentum while you let go, then a spring settles it face-on
+  this.yaw=-.5;this.v=0;this.target=0;this.drag=null;this.swap=null;
+  stage.addEventListener('pointerdown',e=>{if(this.drag)return;this.drag={id:e.pointerId,x:e.clientX,t:performance.now(),v:0};stage.setPointerCapture(e.pointerId);this.kick()});
+  stage.addEventListener('pointermove',e=>{const d=this.drag;if(!d||d.id!==e.pointerId)return;const dx=e.clientX-d.x,now=performance.now(),dt=Math.max(8,now-d.t);
+   this.yaw+=dx*.012;d.v=d.v*.6+(dx*.012/dt*16)*.4;d.x=e.clientX;d.t=now;this.kick()});
+  const up=e=>{const d=this.drag;if(!d||d.id!==e.pointerId)return;this.drag=null;this.v=d.v;const proj=this.yaw+this.v*14;this.target=Math.round(proj/Math.PI)*Math.PI;this.kick()};
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  addEventListener('resize',()=>{this.size();this.kick()});
+  new IntersectionObserver(es=>{this.vis=es[0].isIntersecting;if(this.vis)this.kick()}).observe(stage);
+  this.ready=true;stage.classList.add('gl');this.kick();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{this.paint(cur);this.kick()});
+ },
+ size(){const w=stage.clientWidth,h=stage.clientHeight;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();this.cam.position.z=w/h<.9?11.2:9.8},
+ paint(id){const L=LOOK[id],c=this.fc.getContext('2d'),W=c.canvas.width,Hh=c.canvas.height;
+  c.fillStyle=L.face;c.fillRect(0,0,W,Hh);
+  if(L.carbon){c.globalAlpha=.16;for(let y=0;y<Hh;y+=12)for(let x=0;x<W;x+=12){c.fillStyle=((x+y)/12)%2?'#3a3f48':'#000';c.fillRect(x,y,12,6)}c.globalAlpha=1}
+  // the diagonal stripe and a thin accent line beside it
+  const band=(o,wid,col)=>{c.save();c.translate(W/2,Hh*.52);c.rotate(-.62);c.fillStyle=col;c.fillRect(-W,o-wid/2,W*2,wid);c.restore()};
+  band(70,120,L.stripe);band(-14,14,L.accent);
+  // a soft sheen and the wordmark
+  const gr=c.createLinearGradient(0,0,W,Hh);gr.addColorStop(0,'rgba(255,255,255,.12)');gr.addColorStop(.5,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,W,Hh);
+  c.save();c.translate(W*.2,Hh*.9);c.rotate(-Math.PI/2);c.fillStyle=L.ink;c.font='900 64px Archivo, Arial Black, sans-serif';c.fillText('HUB',0,0);
+  c.font='700 22px Hanken Grotesk, Arial, sans-serif';c.globalAlpha=.8;c.fillText(L.mark,0,34);c.restore();
+  c.fillStyle=L.accent;c.beginPath();c.arc(W*.78,Hh*.14,22,0,7);c.fill();c.fillStyle=L.face;[[-7,-6],[7,-4],[0,7]].forEach(([x,y])=>{c.beginPath();c.arc(W*.78+x,Hh*.14+y,4,0,7);c.fill()});
+  this.tex.needsUpdate=true;
+  const g=this.gc.getContext('2d');g.fillStyle=L.grip;g.fillRect(0,0,64,256);g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=5;for(let y=-64;y<320;y+=22){g.beginPath();g.moveTo(0,y);g.lineTo(64,y+40);g.stroke()}this.gt.needsUpdate=true;
+  this.mEdge.color.set(L.edge);this.mCap.color.set(L.cap);this.mFace.clearcoat=L.carbon?1:.4},
+ setTier(id,how){if(how==='instant'||root.classList.contains('rm')){this.paint(id);this.swap=null;this.kick();return}
+  // flip half a turn and swap the design while the paddle is edge-on
+  this.swap={id,from:Math.cos(this.yaw)};this.target=Math.round(this.yaw/Math.PI)*Math.PI+Math.PI;this.v+=.02;this.kick()},
+ kick(){if(!this.raf)this.raf=requestAnimationFrame(t=>this.frame(t))},
+ frame(t){this.raf=0;if(!this.ready)return;
+  const rm=root.classList.contains('rm'),idle=rm?0:Math.sin(t/1600)*.32;
+  if(!this.drag){const k=.018,damp=.88;this.v=(this.v+(this.target+idle-.0-this.yaw)*k)*damp;this.yaw+=this.v}
+  if(this.swap&&Math.sign(Math.cos(this.yaw))!==Math.sign(this.swap.from)){this.paint(this.swap.id);this.swap=null}
+  this.g.rotation.y=this.yaw;this.g.position.y=-.5+(rm?0:Math.sin(t/1100)*.05);
+  this.r.render(this.sc,this.cam);
+  const moving=this.drag||Math.abs(this.v)>.0004||Math.abs(this.target+idle-this.yaw)>.002||this.swap;
+  if(this.vis&&(moving||!rm))this.kick()}
+};
+function fail(why){P.failed=true;stage.classList.add('nogl');svgLook(cur);PH.Q.log.push('paddle: '+why)}
+function load(){if(P.ready||P.loading)return;P.loading=true;
+ const go=()=>{try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))return fail('no WebGL');P.init()}catch(e){fail(e.message)}};
+ if(window.THREE)return go();
+ // three.js comes from the jsDelivr copy of the npm package (pinned), through the import map in the page head
+ Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js')]).then(([T,R])=>{window.THREE=Object.assign({},T,{RoomEnvironment:R.RoomEnvironment});go()},()=>fail('three.js did not load'))}
+if(/nogl/.test(location.hash))fail('turned off by #nogl');
+else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();load()}},{rootMargin:'120% 0px'}).observe(stage);
+show(cur,'instant');
+return {P,show,get cur(){return cur},LOOK,load};
+})();
+
+</script>
+<script>
+/* ---------- #harness: self-checks that run in the page and list what passed ---------- */
+(()=>{if(!/harness|selftest/.test(location.hash))return;
+const PH=window.PH,B=window.PH_B,rows=[],$=s=>document.querySelector(s);
+const ok=(name,pass,note='')=>rows.push([name,!!pass,note]);
+const sends=[];const of=window.fetch;window.fetch=function(u,o){const url=String(u&&u.url||u),m=(o&&o.method||'GET').toUpperCase();if(m!=='GET'||!/^(assets|vendor)\//.test(url.replace(location.origin+location.pathname.replace(/[^/]*$/,''),'')))sends.push(m+' '+url);return of.apply(this,arguments)};
+const sb=navigator.sendBeacon;navigator.sendBeacon=function(u){sends.push('beacon '+u);return false};
+const ox=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){sends.push('xhr '+m+' '+u);return ox.apply(this,arguments)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+async function run(){
+ const D=PH.DATA,C=PH.C;
+ ok('content loads',C.sessions.length===8&&C.tiers.length===3,`${C.sessions.length} sessions, ${C.tiers.length} tiers`);
+ ok('ball path for every frame',D.meta_d.ball.length===240&&D.meta_p.ball.length===240,'desktop and phone');
+ ok('tour pins for every tour frame',Object.values(D.meta_d.pins).every(a=>a.length===80),Object.keys(D.meta_d.pins).join(', '));
+ let mono=true,prev=-1;for(let x=0;x<=PH.TOTAL;x+=.5){const k=PH.mapStory(x).k;if(k<prev-1e-9)mono=false;prev=k}
+ ok('scroll only moves the rally forward',mono&&Math.abs(PH.mapStory(PH.TOTAL).k-239)<1e-6,`story ${PH.TOTAL}vh, ends on frame ${PH.mapStory(PH.TOTAL).k.toFixed(0)}`);
+ ok('hits and bounces fall inside the rally',[...PH.HITS,...PH.BOUNCES].every(k=>k>0&&k<160),PH.HITS.map(k=>k.toFixed(0)).join('/')+' and '+PH.BOUNCES.map(k=>k.toFixed(0)).join('/'));
+ // schedule maths on a fixed day: Monday 14 Dec 2026 at 08:00
+ const mon=new Date(2026,11,14,8,0),wk=PH.pick('week',mon),ids=wk.map(o=>o.s.id);
+ ok('this week lists each daily session once',ids.filter(i=>i==='morning').length===1&&wk.length>=6,`${wk.length} sessions from Mon Dec 14`);
+ ok('second Saturday shootout lands on Jan 9 2027',PH.schedule(new Date(2027,0,1),31).some(o=>o.s.id==='shootout'&&PH.ymd(o.d)==='2027-01-09'));
+ ok('last Sunday ladder final lands on Dec 27 2026',PH.schedule(mon,20).some(o=>o.s.id==='ladder'&&PH.ymd(o.d)==='2026-12-27'));
+ ok('late at night, today is empty',PH.pick('today',new Date(2026,11,14,22,30)).length===0);
+ ok('tournaments filter shows only tournaments',PH.pick('tournaments',mon).every(o=>o.s.type==='tournament')&&PH.pick('tournaments',mon).length>=3);
+ // the demo flows send nothing
+ const saved=localStorage.getItem('ph-joined');PH.setFilter('week',true);
+ const o=PH.pick('week')[0];PH.openJoin(o);await wait(50);$('#shIn [data-save]').click();await wait(50);
+ ok('joining a session saves it in this browser only',PH.joined.has(o.key)&&JSON.parse(localStorage.getItem('ph-joined')||'[]').includes(o.key));
+ PH.closeSheet();PH.joined.delete(o.key);if(saved==null)localStorage.removeItem('ph-joined');else localStorage.setItem('ph-joined',saved);PH.setFilter('week',true);
+ $('#joinTier').click();await wait(50);$('#shIn [data-go]').click();await wait(50);ok('membership demo ends without a charge',/Nothing was charged/.test($('#shIn').textContent));PH.closeSheet();
+ const f=$('#cform');if(f.elements.name){f.elements.name.value='Test Person';f.elements.email.value='test@example.com';f.elements.msg.value='Hello';f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit'));await wait(30)}
+ ok('contact form stays on the page',/not sent anywhere/.test($('#cform').textContent));
+ ok('nothing was sent anywhere',sends.length===0,sends.join(', ')||'no requests beyond the page\'s own frames and scripts');
+ // colours: text pairs used on the page
+ const pairs=[['#f2f1ea','#0b0f14','body text'],['#b9b9b5','#0b0f14','quiet text'],['#0b0f14','#dcf23c','button text'],['#dcf23c','#0b0f14','labels in optic'],['#f2f1ea','#1f4f9a','text on court blue'],['#0b0f14','#ff5b3a','today tag'],['#ffb3a3','#121923','error text']];
+ pairs.forEach(([a,b,n])=>ok('contrast: '+n,cr(a,b)>=4.5,cr(a,b).toFixed(1)+':1'));
+ // frames and stills reachable
+ const probe=async u=>{try{const r=await of(u,{method:'HEAD'});return r.ok}catch(e){return false}};
+ for(const u of ['assets/d/s000.webp','assets/d/s199.webp','assets/d/000.webp','assets/d/i00.webp','assets/p/s000.webp','assets/p/s199.webp','assets/stills/lounge.webp'])ok('file: '+u,await probe(u));
+ // drawing
+ let t0=performance.now();for(let i=0;i<30;i++){PH.cur.k=i*8;PH.draw(true)}const ms=(performance.now()-t0)/30;PH.update();
+ ok('one frame draws in under 8 ms',ms<8,ms.toFixed(2)+' ms, tier '+PH.Q.tier+(PH.Q.why?' ('+PH.Q.why+')':''));
+ const cv=document.createElement('canvas');ok('drawn court fallback works',(()=>{try{PH.greybox(40);PH.greybox(200);PH.draw(true);return true}catch(e){return false}})());
+ B.load();for(let i=0;i<40&&!B.P.ready&&!B.P.failed;i++)await wait(100);
+ ok('3D paddle',B.P.ready,B.P.ready?'three.js running':'fell back to the flat drawing: '+(PH.Q.log.slice(-1)[0]||''));
+ if(B.P.ready){B.show('competitor','flip');await wait(1400);ok('paddle flips to the new tier',Math.abs(Math.cos(B.P.yaw))>.8&&!B.P.swap);B.show('regular','instant')}
+ ok('notes',true,PH.Q.log.join('; ')||'none');
+ const out=document.createElement('div');out.id='harnessOut';out.setAttribute('data-lenis-prevent','');const pass=rows.filter(r=>r[1]).length;
+ out.innerHTML=`<b>Pickleball Hub self-test: ${pass} of ${rows.length} passed</b><table>${rows.map(([n,p,x])=>`<tr><td class="${p?'ok':'bad'}">${p?'pass':'FAIL'}</td><td>${n}${x?'<br><small>'+String(x).replace(/</g,'&lt;')+'</small>':''}</td></tr>`).join('')}</table>`;
+ document.body.appendChild(out);console.log('PH self-test',pass+'/'+rows.length,rows.filter(r=>!r[1]));window.PH_RESULT={pass,total:rows.length,rows};
+}
+setTimeout(run,400);
+})();
+
+</script>
 
 </body>
 </html>

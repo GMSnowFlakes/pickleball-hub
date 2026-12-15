@@ -1,0 +1,32 @@
+{
+  "club": "Pickleball Hub",
+  "hours": {"open": 6, "close": 23, "label": "Monday to Sunday, 6:00 AM to 11:00 PM"},
+  "contact": {"address": "123 Pickleball Ave, Your City, ST 00000", "phone": "(555) 123-4567", "email": "hello@pickleballhub.com"},
+  "interests": ["Membership", "Court Booking", "Clinics & Programs", "Tournaments", "General Inquiry"],
+  "stats": [
+    {"n": 500, "suffix": "+", "label": "Active members"},
+    {"n": 25, "suffix": "+", "label": "Events monthly"},
+    {"n": 8, "suffix": "", "label": "Premium courts"},
+    {"n": 1000, "suffix": "+", "label": "Matches played"}
+  ],
+  "sessions": [
+    {"id": "morning", "title": "Morning Open Play", "type": "social", "days": [0,1,2,3,4,5,6], "start": "06:00", "end": "09:00", "level": "All levels", "court": "Courts 1 to 4", "cap": 32, "desc": "Drop in before work. Paddles stack by the net and everyone rotates in."},
+    {"id": "social", "title": "Social Play Open Gym", "type": "social", "days": [1,3,5], "start": "18:00", "end": "21:00", "level": "All levels", "court": "All 8 courts", "cap": 48, "desc": "Open play with music on and the lounge open. Come alone or bring a partner."},
+    {"id": "beginner", "title": "Beginner Clinic", "type": "clinic", "days": [6], "start": "10:00", "end": "12:00", "level": "New players", "court": "Courts 5 and 6", "cap": 16, "desc": "Grip, serve, the kitchen rule and scoring. Loaner paddles and balls provided."},
+    {"id": "drills", "title": "Intermediate Drills Clinic", "type": "clinic", "days": [4], "start": "18:30", "end": "20:00", "level": "3.0 to 3.5", "court": "Courts 7 and 8", "cap": 12, "desc": "Third-shot drops, resets and dinking patterns with a coach on every court."},
+    {"id": "family", "title": "Kids and Family Clinic", "type": "clinic", "days": [0], "start": "10:00", "end": "11:30", "level": "Ages 8 and up", "court": "Courts 1 and 2", "cap": 16, "desc": "Games and short drills for kids with a grown-up partner."},
+    {"id": "dupr", "title": "DUPR League Night", "type": "league", "days": [2], "start": "19:00", "end": "22:00", "level": "Rated players", "court": "All 8 courts", "cap": 32, "desc": "Rated doubles matches that count toward your DUPR rating."},
+    {"id": "shootout", "title": "Hub Monthly Shootout", "type": "tournament", "nth": [2, 6], "start": "09:00", "end": "17:00", "level": "All levels, by bracket", "court": "All 8 courts", "cap": 64, "desc": "Doubles brackets by level, with medals and a final on Court 1 under the scoreboard."},
+    {"id": "ladder", "title": "Doubles Ladder Finals", "type": "tournament", "last": 0, "start": "13:00", "end": "18:00", "level": "Ladder players", "court": "Courts 1 to 4", "cap": 32, "desc": "The month's top ladder teams play off for the top rung."}
+  ],
+  "tiers": [
+    {"id": "new", "name": "New Player", "tag": "Start your journey", "price": 45, "paddle": "new",
+     "items": ["Beginner Clinic every month", "4 court bookings a month", "Morning open play", "Loaner paddles"]},
+    {"id": "regular", "name": "Regular Player", "tag": "Find your routine", "price": 79, "paddle": "regular", "featured": true,
+     "items": ["Unlimited open play", "8 court bookings a month", "One clinic a month", "10% off in the pro shop"]},
+    {"id": "competitor", "name": "Competitor", "tag": "Take it to the next level", "price": 129, "paddle": "competitor",
+     "items": ["Unlimited court bookings", "DUPR League Night and tournament entry", "A coaching session every month", "Book 7 days ahead, 15% off in the pro shop"]}
+  ],
+  "currency": "USD",
+  "locale": "en-US"
+}
